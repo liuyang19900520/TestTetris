@@ -129,7 +129,9 @@ enum Evaluator {
             manifest.sha256 = digest
             manifest.eligible = eligible
             manifest.quality = ["network": networkMean, "random": randomMean, "heuristic": heuristicMean, "floor": floor]
-            manifest.report = output.appendingPathComponent("evaluation.md").path
+            let absolute = output.appendingPathComponent("evaluation.md").path
+            let prefix = FileManager.default.currentDirectoryPath + "/"
+            manifest.report = absolute.hasPrefix(prefix) ? String(absolute.dropFirst(prefix.count)) : "reports/evaluation.md"
             try JSONEncoder.pretty.encode(manifest).write(to: manifestURL, options: Data.WritingOptions.atomic)
         }
         print(String(format: "holdout network %.2f random %.2f heuristic %.2f floor %.2f eligible %@", networkMean, randomMean, heuristicMean, floor, eligible ? "yes" : "no"))

@@ -1,21 +1,26 @@
 # 状态
 
-分支 `feature/starwell-ios`。方块已改为七种经典四格块，规则版本 2，网络输入 29 维。
+分支 `feature/starwell-ios`，规则版本 2。下落块是七种经典四格块：I 长条、O 方块、T 丁字、J 左钩、L 右钩、S 右阶、Z 左阶。
 
-一句话：可以启动，自动可玩。针对新形状的 300000 步网络还在训练前，学习是否有效尚未用新规则复测。尚未在真机验证，TestFlight 未处理。
+一句话：可以启动，自动可玩，学习有效。尚未在真机验证，TestFlight 未处理。
+
+## 模型
+
+`Models/value-v1.json`，`value-v1-300000-225000`。训练 300000 步，选中第 225000 步，结构 29-32-1。源码提交 `4888141a94564e64380c0a63be6b3009decd95d3`。留出 100 局：价值网络平均 125.41 行，规则助手 87.06 行，随机 0.16 行，门槛 69.65。愿望穷举 120 局、不一致 0。`python3 ci/check.py --release` 已通过。
+
+决策耗时来自同一台 Mac 的 Release 命令行，不是 iPhone：网络单步 p95 1.113 ms。真机 p50/p95、10 分钟和 30 分钟内存没有测量。
 
 ## 已通过
 
-- `python3 ci/check.py`：七种四格块、36 次随机抽取、8 个规则样例。
-- `swift test`：StarCore、StarAI、StarTrain，21 项。
+- 契约检查、`swift test` 21 项。
+- 新形状上的 300000 步训练、导出和留出评测。
 
 ## 尚未通过
 
-- 按新形状重新训练、导出、holdout 和 `python3 ci/check.py --release`。上一版八种块的权重已作废。
-- 真机推理耗时、10 分钟连续运行、30 分钟内存和 TestFlight。
+- 真机推理、连续运行、内存和 TestFlight。需要 Apple 开发者签名后才能做。
 
 ## 下一条命令
 
 ```sh
-swift run -c release StarTrain train --steps 300000 --output artifacts/train
+bash ci/ios.sh --require-app
 ```

@@ -1,0 +1,79 @@
+{
+  "eligible" : true,
+  "learningRate" : 0.001,
+  "modelID" : "value-v1-300000-225000",
+  "quality" : {
+    "floor" : 69.64800000000001,
+    "heuristic" : 87.06,
+    "network" : 125.41,
+    "random" : 0.16
+  },
+  "report" : "reports/evaluation.md",
+  "rulesSHA256" : "7c832da54ab21c1721cebf1b6e6058fe694358477c20d05eef0141edf172a599",
+  "selectedStep" : 225000,
+  "sha256" : "0671507a87901794798cf8ad2972f4d1b79a8263b0eec62ff0214a280a27df22",
+  "trainingSteps" : 300000,
+  "updates" : 3495,
+  "validation" : [
+    {
+      "meanLines" : 3.125,
+      "medianLines" : 2,
+      "step" : 25000
+    },
+    {
+      "meanLines" : 7.21875,
+      "medianLines" : 6,
+      "step" : 50000
+    },
+    {
+      "meanLines" : 20.625,
+      "medianLines" : 22,
+      "step" : 75000
+    },
+    {
+      "meanLines" : 33.5625,
+      "medianLines" : 29,
+      "step" : 100000
+    },
+    {
+      "meanLines" : 63.34375,
+      "medianLines" : 52,
+      "step" : 125000
+    },
+    {
+      "meanLines" : 65.875,
+      "medianLines" : 55.5,
+      "step" : 150000
+    },
+    {
+      "meanLines" : 111.21875,
+      "medianLines" : 100,
+      "step" : 175000
+    },
+    {
+      "meanLines" : 100.6875,
+      "medianLines" : 81,
+      "step" : 200000
+    },
+    {
+      "meanLines" : 131.4375,
+      "medianLines" : 135.5,
+      "step" : 225000
+    },
+    {
+      "meanLines" : 122.1875,
+      "medianLines" : 98.5,
+      "step" : 250000
+    },
+    {
+      "meanLines" : 123.53125,
+      "medianLines" : 110.5,
+      "step" : 275000
+    },
+    {
+      "meanLines" : 113.34375,
+      "medianLines" : 97,
+      "step" : 300000
+    }
+  ]
+}

@@ -1,0 +1,2764 @@
+{
+  "date" : "2026-12-17T04:42:42Z",
+  "device" : "macOS 26.7.3 开发机 Release 命令行，不是 iPhone",
+  "eligible" : true,
+  "modelID" : "value-v1-300000-225000",
+  "paired" : {
+    "mean" : 38.35,
+    "median" : 34,
+    "p10" : -81,
+    "p90" : 156
+  },
+  "qualityFloor" : 69.64800000000001,
+  "runs" : {
+    "heuristic" : [
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 51,
+        "pieces" : 143,
+        "score" : 6900,
+        "seed" : 2000000,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 212,
+        "pieces" : 503,
+        "score" : 24800,
+        "seed" : 2000001,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 12,
+        "pieces" : 55,
+        "score" : 1300,
+        "seed" : 2000002,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 45,
+        "pieces" : 126,
+        "score" : 5500,
+        "seed" : 2000003,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 35,
+        "pieces" : 106,
+        "score" : 4000,
+        "seed" : 2000004,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 43,
+        "pieces" : 123,
+        "score" : 5200,
+        "seed" : 2000005,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 101,
+        "pieces" : 253,
+        "score" : 11700,
+        "seed" : 2000006,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 55,
+        "pieces" : 148,
+        "score" : 6500,
+        "seed" : 2000007,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 2,
+        "pieces" : 32,
+        "score" : 200,
+        "seed" : 2000008,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 166,
+        "pieces" : 397,
+        "score" : 20900,
+        "seed" : 2000009,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 80,
+        "pieces" : 208,
+        "score" : 9600,
+        "seed" : 2000010,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 7,
+        "pieces" : 45,
+        "score" : 700,
+        "seed" : 2000011,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 19,
+        "pieces" : 72,
+        "score" : 2300,
+        "seed" : 2000012,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 26,
+        "pieces" : 87,
+        "score" : 3100,
+        "seed" : 2000013,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 29,
+        "pieces" : 94,
+        "score" : 3500,
+        "seed" : 2000014,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 29,
+        "pieces" : 93,
+        "score" : 4500,
+        "seed" : 2000015,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 16,
+        "pieces" : 60,
+        "score" : 2000,
+        "seed" : 2000016,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 75,
+        "pieces" : 197,
+        "score" : 8100,
+        "seed" : 2000017,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 119,
+        "pieces" : 296,
+        "score" : 14900,
+        "seed" : 2000018,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 49,
+        "pieces" : 133,
+        "score" : 5300,
+        "seed" : 2000019,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 104,
+        "pieces" : 260,
+        "score" : 11900,
+        "seed" : 2000020,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 257,
+        "pieces" : 605,
+        "score" : 30800,
+        "seed" : 2000021,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 36,
+        "pieces" : 101,
+        "score" : 4200,
+        "seed" : 2000022,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 200,
+        "pieces" : 479,
+        "score" : 25000,
+        "seed" : 2000023,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 43,
+        "pieces" : 122,
+        "score" : 4900,
+        "seed" : 2000024,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 101,
+        "pieces" : 252,
+        "score" : 13200,
+        "seed" : 2000025,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 16,
+        "pieces" : 63,
+        "score" : 1800,
+        "seed" : 2000026,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 233,
+        "pieces" : 550,
+        "score" : 29800,
+        "seed" : 2000027,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 61,
+        "pieces" : 166,
+        "score" : 6900,
+        "seed" : 2000028,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 21,
+        "pieces" : 72,
+        "score" : 3000,
+        "seed" : 2000029,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 3,
+        "pieces" : 30,
+        "score" : 300,
+        "seed" : 2000030,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 220,
+        "pieces" : 525,
+        "score" : 26900,
+        "seed" : 2000031,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 51,
+        "pieces" : 144,
+        "score" : 6200,
+        "seed" : 2000032,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 16,
+        "pieces" : 65,
+        "score" : 1700,
+        "seed" : 2000033,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 69,
+        "pieces" : 185,
+        "score" : 8800,
+        "seed" : 2000034,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 32,
+        "pieces" : 101,
+        "score" : 3800,
+        "seed" : 2000035,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 438,
+        "pieces" : 1000,
+        "score" : 52700,
+        "seed" : 2000036,
+        "truncated" : true
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 71,
+        "pieces" : 189,
+        "score" : 8600,
+        "seed" : 2000037,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 2,
+        "pieces" : 32,
+        "score" : 200,
+        "seed" : 2000038,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 113,
+        "pieces" : 284,
+        "score" : 13300,
+        "seed" : 2000039,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 55,
+        "pieces" : 152,
+        "score" : 6100,
+        "seed" : 2000040,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 71,
+        "pieces" : 188,
+        "score" : 9200,
+        "seed" : 2000041,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 33,
+        "pieces" : 95,
+        "score" : 3800,
+        "seed" : 2000042,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 4,
+        "pieces" : 29,
+        "score" : 500,
+        "seed" : 2000043,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 85,
+        "pieces" : 219,
+        "score" : 10400,
+        "seed" : 2000044,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 79,
+        "pieces" : 206,
+        "score" : 9700,
+        "seed" : 2000045,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 36,
+        "pieces" : 109,
+        "score" : 4600,
+        "seed" : 2000046,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 65,
+        "pieces" : 176,
+        "score" : 7200,
+        "seed" : 2000047,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 37,
+        "pieces" : 112,
+        "score" : 4700,
+        "seed" : 2000048,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 133,
+        "pieces" : 326,
+        "score" : 14500,
+        "seed" : 2000049,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 25,
+        "pieces" : 78,
+        "score" : 2700,
+        "seed" : 2000050,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 10,
+        "pieces" : 41,
+        "score" : 1200,
+        "seed" : 2000051,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 57,
+        "pieces" : 154,
+        "score" : 6800,
+        "seed" : 2000052,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 66,
+        "pieces" : 176,
+        "score" : 7600,
+        "seed" : 2000053,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 59,
+        "pieces" : 163,
+        "score" : 6800,
+        "seed" : 2000054,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 84,
+        "pieces" : 211,
+        "score" : 10800,
+        "seed" : 2000055,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 57,
+        "pieces" : 156,
+        "score" : 7700,
+        "seed" : 2000056,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 273,
+        "pieces" : 643,
+        "score" : 33100,
+        "seed" : 2000057,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 116,
+        "pieces" : 286,
+        "score" : 14200,
+        "seed" : 2000058,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 179,
+        "pieces" : 431,
+        "score" : 22500,
+        "seed" : 2000059,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 75,
+        "pieces" : 197,
+        "score" : 9300,
+        "seed" : 2000060,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 61,
+        "pieces" : 166,
+        "score" : 6800,
+        "seed" : 2000061,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 3,
+        "pieces" : 31,
+        "score" : 300,
+        "seed" : 2000062,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 26,
+        "pieces" : 89,
+        "score" : 2800,
+        "seed" : 2000063,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 99,
+        "pieces" : 245,
+        "score" : 11500,
+        "seed" : 2000064,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 69,
+        "pieces" : 183,
+        "score" : 8400,
+        "seed" : 2000065,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 402,
+        "pieces" : 930,
+        "score" : 49200,
+        "seed" : 2000066,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 7,
+        "pieces" : 43,
+        "score" : 700,
+        "seed" : 2000067,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 100,
+        "pieces" : 249,
+        "score" : 12400,
+        "seed" : 2000068,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 26,
+        "pieces" : 82,
+        "score" : 2800,
+        "seed" : 2000069,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 85,
+        "pieces" : 221,
+        "score" : 11400,
+        "seed" : 2000070,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 18,
+        "pieces" : 66,
+        "score" : 2500,
+        "seed" : 2000071,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 22,
+        "pieces" : 79,
+        "score" : 2600,
+        "seed" : 2000072,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 87,
+        "pieces" : 225,
+        "score" : 11100,
+        "seed" : 2000073,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 188,
+        "pieces" : 448,
+        "score" : 23300,
+        "seed" : 2000074,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 125,
+        "pieces" : 306,
+        "score" : 14700,
+        "seed" : 2000075,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 284,
+        "pieces" : 658,
+        "score" : 34000,
+        "seed" : 2000076,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 32,
+        "pieces" : 99,
+        "score" : 4500,
+        "seed" : 2000077,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 178,
+        "pieces" : 426,
+        "score" : 21400,
+        "seed" : 2000078,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 81,
+        "pieces" : 209,
+        "score" : 10000,
+        "seed" : 2000079,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 63,
+        "pieces" : 167,
+        "score" : 7300,
+        "seed" : 2000080,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 155,
+        "pieces" : 378,
+        "score" : 18800,
+        "seed" : 2000081,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 103,
+        "pieces" : 261,
+        "score" : 12700,
+        "seed" : 2000082,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 126,
+        "pieces" : 313,
+        "score" : 14500,
+        "seed" : 2000083,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 56,
+        "pieces" : 153,
+        "score" : 6500,
+        "seed" : 2000084,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 168,
+        "pieces" : 401,
+        "score" : 20400,
+        "seed" : 2000085,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 138,
+        "pieces" : 339,
+        "score" : 15500,
+        "seed" : 2000086,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 31,
+        "pieces" : 99,
+        "score" : 3400,
+        "seed" : 2000087,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 23,
+        "pieces" : 73,
+        "score" : 2600,
+        "seed" : 2000088,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 28,
+        "pieces" : 92,
+        "score" : 3000,
+        "seed" : 2000089,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 72,
+        "pieces" : 191,
+        "score" : 8200,
+        "seed" : 2000090,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 199,
+        "pieces" : 474,
+        "score" : 23000,
+        "seed" : 2000091,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 40,
+        "pieces" : 120,
+        "score" : 4200,
+        "seed" : 2000092,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 132,
+        "pieces" : 324,
+        "score" : 17100,
+        "seed" : 2000093,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 28,
+        "pieces" : 92,
+        "score" : 3500,
+        "seed" : 2000094,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 175,
+        "pieces" : 416,
+        "score" : 20900,
+        "seed" : 2000095,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 40,
+        "pieces" : 120,
+        "score" : 4500,
+        "seed" : 2000096,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 109,
+        "pieces" : 274,
+        "score" : 13300,
+        "seed" : 2000097,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 261,
+        "pieces" : 605,
+        "score" : 31700,
+        "seed" : 2000098,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 9,
+        "pieces" : 44,
+        "score" : 900,
+        "seed" : 2000099,
+        "truncated" : false
+      }
+    ],
+    "network" : [
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 116,
+        "pieces" : 289,
+        "score" : 12600,
+        "seed" : 2000000,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 277,
+        "pieces" : 650,
+        "score" : 30300,
+        "seed" : 2000001,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 113,
+        "pieces" : 284,
+        "score" : 12000,
+        "seed" : 2000002,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 67,
+        "pieces" : 178,
+        "score" : 7200,
+        "seed" : 2000003,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 37,
+        "pieces" : 113,
+        "score" : 3800,
+        "seed" : 2000004,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 122,
+        "pieces" : 304,
+        "score" : 13000,
+        "seed" : 2000005,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 56,
+        "pieces" : 156,
+        "score" : 5900,
+        "seed" : 2000006,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 75,
+        "pieces" : 193,
+        "score" : 8600,
+        "seed" : 2000007,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 146,
+        "pieces" : 358,
+        "score" : 15600,
+        "seed" : 2000008,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 435,
+        "pieces" : 1000,
+        "score" : 46600,
+        "seed" : 2000009,
+        "truncated" : true
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 136,
+        "pieces" : 336,
+        "score" : 14900,
+        "seed" : 2000010,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 82,
+        "pieces" : 215,
+        "score" : 9100,
+        "seed" : 2000011,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 175,
+        "pieces" : 422,
+        "score" : 19000,
+        "seed" : 2000012,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 55,
+        "pieces" : 154,
+        "score" : 5600,
+        "seed" : 2000013,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 73,
+        "pieces" : 193,
+        "score" : 7700,
+        "seed" : 2000014,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 57,
+        "pieces" : 154,
+        "score" : 6000,
+        "seed" : 2000015,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 64,
+        "pieces" : 173,
+        "score" : 6800,
+        "seed" : 2000016,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 27,
+        "pieces" : 90,
+        "score" : 2700,
+        "seed" : 2000017,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 157,
+        "pieces" : 382,
+        "score" : 16400,
+        "seed" : 2000018,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 56,
+        "pieces" : 155,
+        "score" : 5700,
+        "seed" : 2000019,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 274,
+        "pieces" : 646,
+        "score" : 29800,
+        "seed" : 2000020,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 342,
+        "pieces" : 799,
+        "score" : 37500,
+        "seed" : 2000021,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 89,
+        "pieces" : 227,
+        "score" : 9200,
+        "seed" : 2000022,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 120,
+        "pieces" : 298,
+        "score" : 12600,
+        "seed" : 2000023,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 82,
+        "pieces" : 213,
+        "score" : 9000,
+        "seed" : 2000024,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 293,
+        "pieces" : 688,
+        "score" : 32100,
+        "seed" : 2000025,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 183,
+        "pieces" : 442,
+        "score" : 20900,
+        "seed" : 2000026,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 131,
+        "pieces" : 324,
+        "score" : 14100,
+        "seed" : 2000027,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 45,
+        "pieces" : 129,
+        "score" : 4800,
+        "seed" : 2000028,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 366,
+        "pieces" : 852,
+        "score" : 40300,
+        "seed" : 2000029,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 23,
+        "pieces" : 81,
+        "score" : 2300,
+        "seed" : 2000030,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 80,
+        "pieces" : 209,
+        "score" : 8200,
+        "seed" : 2000031,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 60,
+        "pieces" : 163,
+        "score" : 6500,
+        "seed" : 2000032,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 109,
+        "pieces" : 274,
+        "score" : 11700,
+        "seed" : 2000033,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 150,
+        "pieces" : 367,
+        "score" : 17300,
+        "seed" : 2000034,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 374,
+        "pieces" : 870,
+        "score" : 40600,
+        "seed" : 2000035,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 439,
+        "pieces" : 1000,
+        "score" : 49400,
+        "seed" : 2000036,
+        "truncated" : true
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 46,
+        "pieces" : 133,
+        "score" : 5000,
+        "seed" : 2000037,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 63,
+        "pieces" : 171,
+        "score" : 6800,
+        "seed" : 2000038,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 213,
+        "pieces" : 509,
+        "score" : 22900,
+        "seed" : 2000039,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 69,
+        "pieces" : 182,
+        "score" : 7100,
+        "seed" : 2000040,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 177,
+        "pieces" : 428,
+        "score" : 19100,
+        "seed" : 2000041,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 101,
+        "pieces" : 256,
+        "score" : 10900,
+        "seed" : 2000042,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 205,
+        "pieces" : 491,
+        "score" : 22400,
+        "seed" : 2000043,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 93,
+        "pieces" : 240,
+        "score" : 9500,
+        "seed" : 2000044,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 219,
+        "pieces" : 523,
+        "score" : 23400,
+        "seed" : 2000045,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 87,
+        "pieces" : 226,
+        "score" : 9100,
+        "seed" : 2000046,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 37,
+        "pieces" : 114,
+        "score" : 3900,
+        "seed" : 2000047,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 166,
+        "pieces" : 403,
+        "score" : 17400,
+        "seed" : 2000048,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 288,
+        "pieces" : 677,
+        "score" : 30600,
+        "seed" : 2000049,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 142,
+        "pieces" : 349,
+        "score" : 15400,
+        "seed" : 2000050,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 105,
+        "pieces" : 264,
+        "score" : 11800,
+        "seed" : 2000051,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 143,
+        "pieces" : 352,
+        "score" : 15400,
+        "seed" : 2000052,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 267,
+        "pieces" : 630,
+        "score" : 29200,
+        "seed" : 2000053,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 212,
+        "pieces" : 506,
+        "score" : 23300,
+        "seed" : 2000054,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 221,
+        "pieces" : 528,
+        "score" : 24300,
+        "seed" : 2000055,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 92,
+        "pieces" : 237,
+        "score" : 9700,
+        "seed" : 2000056,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 53,
+        "pieces" : 148,
+        "score" : 5700,
+        "seed" : 2000057,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 83,
+        "pieces" : 214,
+        "score" : 9000,
+        "seed" : 2000058,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 98,
+        "pieces" : 249,
+        "score" : 11300,
+        "seed" : 2000059,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 226,
+        "pieces" : 539,
+        "score" : 25100,
+        "seed" : 2000060,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 58,
+        "pieces" : 160,
+        "score" : 6400,
+        "seed" : 2000061,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 22,
+        "pieces" : 80,
+        "score" : 2200,
+        "seed" : 2000062,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 49,
+        "pieces" : 139,
+        "score" : 5000,
+        "seed" : 2000063,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 68,
+        "pieces" : 182,
+        "score" : 7000,
+        "seed" : 2000064,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 67,
+        "pieces" : 178,
+        "score" : 7000,
+        "seed" : 2000065,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 50,
+        "pieces" : 143,
+        "score" : 5100,
+        "seed" : 2000066,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 221,
+        "pieces" : 527,
+        "score" : 24600,
+        "seed" : 2000067,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 51,
+        "pieces" : 145,
+        "score" : 5400,
+        "seed" : 2000068,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 66,
+        "pieces" : 177,
+        "score" : 7200,
+        "seed" : 2000069,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 86,
+        "pieces" : 222,
+        "score" : 9400,
+        "seed" : 2000070,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 58,
+        "pieces" : 160,
+        "score" : 6100,
+        "seed" : 2000071,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 90,
+        "pieces" : 234,
+        "score" : 10300,
+        "seed" : 2000072,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 95,
+        "pieces" : 243,
+        "score" : 9900,
+        "seed" : 2000073,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 55,
+        "pieces" : 154,
+        "score" : 6000,
+        "seed" : 2000074,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 63,
+        "pieces" : 167,
+        "score" : 6900,
+        "seed" : 2000075,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 148,
+        "pieces" : 363,
+        "score" : 15700,
+        "seed" : 2000076,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 51,
+        "pieces" : 143,
+        "score" : 5400,
+        "seed" : 2000077,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 48,
+        "pieces" : 137,
+        "score" : 5100,
+        "seed" : 2000078,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 107,
+        "pieces" : 269,
+        "score" : 11600,
+        "seed" : 2000079,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 96,
+        "pieces" : 245,
+        "score" : 10600,
+        "seed" : 2000080,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 170,
+        "pieces" : 411,
+        "score" : 18400,
+        "seed" : 2000081,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 97,
+        "pieces" : 245,
+        "score" : 10300,
+        "seed" : 2000082,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 258,
+        "pieces" : 612,
+        "score" : 27300,
+        "seed" : 2000083,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 83,
+        "pieces" : 216,
+        "score" : 8700,
+        "seed" : 2000084,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 160,
+        "pieces" : 388,
+        "score" : 16900,
+        "seed" : 2000085,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 72,
+        "pieces" : 191,
+        "score" : 7900,
+        "seed" : 2000086,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 238,
+        "pieces" : 565,
+        "score" : 26300,
+        "seed" : 2000087,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 85,
+        "pieces" : 221,
+        "score" : 8900,
+        "seed" : 2000088,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 131,
+        "pieces" : 325,
+        "score" : 13800,
+        "seed" : 2000089,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 117,
+        "pieces" : 293,
+        "score" : 12500,
+        "seed" : 2000090,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 14,
+        "pieces" : 61,
+        "score" : 1400,
+        "seed" : 2000091,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 61,
+        "pieces" : 165,
+        "score" : 6600,
+        "seed" : 2000092,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 107,
+        "pieces" : 271,
+        "score" : 11500,
+        "seed" : 2000093,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 33,
+        "pieces" : 104,
+        "score" : 3700,
+        "seed" : 2000094,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 219,
+        "pieces" : 523,
+        "score" : 23800,
+        "seed" : 2000095,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 53,
+        "pieces" : 148,
+        "score" : 6000,
+        "seed" : 2000096,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 97,
+        "pieces" : 247,
+        "score" : 10500,
+        "seed" : 2000097,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 58,
+        "pieces" : 161,
+        "score" : 6100,
+        "seed" : 2000098,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 47,
+        "pieces" : 136,
+        "score" : 4900,
+        "seed" : 2000099,
+        "truncated" : false
+      }
+    ],
+    "random" : [
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 15,
+        "score" : 0,
+        "seed" : 2000000,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 1,
+        "pieces" : 21,
+        "score" : 100,
+        "seed" : 2000001,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 9,
+        "score" : 0,
+        "seed" : 2000002,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000003,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 2,
+        "pieces" : 21,
+        "score" : 300,
+        "seed" : 2000004,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 20,
+        "score" : 0,
+        "seed" : 2000005,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 20,
+        "score" : 0,
+        "seed" : 2000006,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 14,
+        "score" : 0,
+        "seed" : 2000007,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000008,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 15,
+        "score" : 0,
+        "seed" : 2000009,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000010,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000011,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000012,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 14,
+        "score" : 0,
+        "seed" : 2000013,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000014,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 11,
+        "score" : 0,
+        "seed" : 2000015,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 16,
+        "score" : 0,
+        "seed" : 2000016,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000017,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000018,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 1,
+        "pieces" : 20,
+        "score" : 100,
+        "seed" : 2000019,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 21,
+        "score" : 0,
+        "seed" : 2000020,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000021,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000022,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 15,
+        "score" : 0,
+        "seed" : 2000023,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 20,
+        "score" : 0,
+        "seed" : 2000024,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000025,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 1,
+        "pieces" : 20,
+        "score" : 100,
+        "seed" : 2000026,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000027,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 20,
+        "score" : 0,
+        "seed" : 2000028,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 11,
+        "score" : 0,
+        "seed" : 2000029,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000030,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 22,
+        "score" : 0,
+        "seed" : 2000031,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000032,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000033,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 1,
+        "pieces" : 21,
+        "score" : 100,
+        "seed" : 2000034,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 20,
+        "score" : 0,
+        "seed" : 2000035,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 15,
+        "score" : 0,
+        "seed" : 2000036,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000037,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000038,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000039,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 13,
+        "score" : 0,
+        "seed" : 2000040,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 14,
+        "score" : 0,
+        "seed" : 2000041,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000042,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000043,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000044,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 1,
+        "pieces" : 22,
+        "score" : 100,
+        "seed" : 2000045,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 13,
+        "score" : 0,
+        "seed" : 2000046,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000047,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 2,
+        "pieces" : 24,
+        "score" : 300,
+        "seed" : 2000048,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000049,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000050,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000051,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 14,
+        "score" : 0,
+        "seed" : 2000052,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000053,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000054,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 1,
+        "pieces" : 20,
+        "score" : 100,
+        "seed" : 2000055,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 16,
+        "score" : 0,
+        "seed" : 2000056,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 12,
+        "score" : 0,
+        "seed" : 2000057,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 21,
+        "score" : 0,
+        "seed" : 2000058,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 16,
+        "score" : 0,
+        "seed" : 2000059,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000060,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000061,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 11,
+        "score" : 0,
+        "seed" : 2000062,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000063,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 16,
+        "score" : 0,
+        "seed" : 2000064,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 22,
+        "score" : 0,
+        "seed" : 2000065,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 15,
+        "score" : 0,
+        "seed" : 2000066,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000067,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000068,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 1,
+        "pieces" : 22,
+        "score" : 100,
+        "seed" : 2000069,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 21,
+        "score" : 0,
+        "seed" : 2000070,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 1,
+        "pieces" : 21,
+        "score" : 100,
+        "seed" : 2000071,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 14,
+        "score" : 0,
+        "seed" : 2000072,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 22,
+        "score" : 0,
+        "seed" : 2000073,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000074,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 15,
+        "score" : 0,
+        "seed" : 2000075,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 21,
+        "score" : 0,
+        "seed" : 2000076,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 12,
+        "score" : 0,
+        "seed" : 2000077,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 1,
+        "pieces" : 20,
+        "score" : 100,
+        "seed" : 2000078,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 15,
+        "score" : 0,
+        "seed" : 2000079,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000080,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 20,
+        "score" : 0,
+        "seed" : 2000081,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000082,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 12,
+        "score" : 0,
+        "seed" : 2000083,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 14,
+        "score" : 0,
+        "seed" : 2000084,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 1,
+        "pieces" : 19,
+        "score" : 100,
+        "seed" : 2000085,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000086,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 19,
+        "score" : 0,
+        "seed" : 2000087,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 1,
+        "pieces" : 21,
+        "score" : 100,
+        "seed" : 2000088,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 15,
+        "score" : 0,
+        "seed" : 2000089,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000090,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 21,
+        "score" : 0,
+        "seed" : 2000091,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 22,
+        "score" : 0,
+        "seed" : 2000092,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 20,
+        "score" : 0,
+        "seed" : 2000093,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000094,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 18,
+        "score" : 0,
+        "seed" : 2000095,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 22,
+        "score" : 0,
+        "seed" : 2000096,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 17,
+        "score" : 0,
+        "seed" : 2000097,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 0,
+        "pieces" : 15,
+        "score" : 0,
+        "seed" : 2000098,
+        "truncated" : false
+      },
+      {
+        "fallbacks" : 0,
+        "illegal" : 0,
+        "lines" : 1,
+        "pieces" : 22,
+        "score" : 100,
+        "seed" : 2000099,
+        "truncated" : false
+      }
+    ]
+  },
+  "sha256" : "0671507a87901794798cf8ad2972f4d1b79a8263b0eec62ff0214a280a27df22",
+  "summary" : {
+    "heuristic" : {
+      "decisionMeanMs" : 0.38678749718911626,
+      "decisionP95Ms" : 0.596,
+      "meanLines" : 87.06,
+      "medianLines" : 62,
+      "p10" : 12,
+      "p90" : 199,
+      "truncation" : 0.01
+    },
+    "network" : {
+      "decisionMeanMs" : 0.6449241825021703,
+      "decisionP95Ms" : 1.113,
+      "meanLines" : 125.41,
+      "medianLines" : 94,
+      "p10" : 47,
+      "p90" : 258,
+      "truncation" : 0.02
+    },
+    "random" : {
+      "decisionMeanMs" : 0.3159435665914221,
+      "decisionP95Ms" : 0.539,
+      "meanLines" : 0.16,
+      "medianLines" : 0,
+      "p10" : 0,
+      "p90" : 1,
+      "truncation" : 0
+    }
+  },
+  "toolchain" : "Swift",
+  "wish" : {
+    "earlyDeathDirect" : 7,
+    "earlyDeathWish" : 2,
+    "followLinesDirect" : 1138,
+    "followLinesWish" : 1170,
+    "immediateLinesDirect" : 26,
+    "immediateLinesWish" : 74,
+    "mismatches" : 0,
+    "missing" : 0,
+    "samples" : 100,
+    "verified" : 120
+  }
+}

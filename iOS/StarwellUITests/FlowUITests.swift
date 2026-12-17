@@ -49,6 +49,13 @@ final class FlowUITests: XCTestCase {
         XCTAssertEqual(mode.label, "准备")
     }
 
+    func testBundledNetworkIsNamed() {
+        let app = launch(["--reset-save", "--disable-animations"])
+        let policy = app.descendants(matching: .any)["hud.policy"]
+        XCTAssertTrue(policy.waitForExistence(timeout: 8))
+        XCTAssertEqual(policy.label, "价值网络")
+    }
+
     func testCorruptModelStaysLabeled() {
         let app = launch(["--reset-save", "--disable-animations", "--model-mode", "corrupt"])
         XCTAssertEqual(app.descendants(matching: .any)["hud.policy"].label, "规则助手")
