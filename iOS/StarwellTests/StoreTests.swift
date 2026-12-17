@@ -37,6 +37,67 @@ final class StoreTests: XCTestCase {
         XCTAssertEqual(store.message, "下一块可用")
     }
 
+    @MainActor
+    func testInterruptionsFiftyTimesDoNotDuplicatePieces() {
+        let store = GameStore(isolated: true)
+        for _ in 0..<50 {
+            store.press(.left)
+            store.pressStart()
+            XCTAssertEqual(store.modeText, "已暂停")
+            store.resume()
+            store.enterBackground()
+            store.resume()
+            XCTAssertEqual(store.modeText, "手动操作")
+            store.askRestart()
+            store.askRestart()
+            XCTAssertEqual(store.game.phase, .ready)
+        }
+        XCTAssertNil(store.game.invariantError())
+    }
+
+    @MainActor
+    func testWishDuringAutoKeepsASingleSpend() async {
+        let store = GameStore(isolated: true)
+        store.animations = false
+        store.toggleAuto()
+        store.wish()
+        try? await Task.sleep(for: .milliseconds(250))
+        XCTAssertEqual(store.game.wishes, 1)
+        let spent = store.game.wishes
+        try? await Task.sleep(for: .milliseconds(400))
+        XCTAssertEqual(store.game.wishes, spent)
+        let category = RunCategory.classify(
+            wishes: store.game.wishes,
+            autoLocks: store.game.autoLocks,
+            manualMoves: store.game.manualMoves,
+            policyChanges: store.game.policyChanges
+        )
+        XCTAssertEqual(category, .wish)
+    }
+
+    @MainActor
+    func testSaveRestoresAndCorruptFinishStaysSingle() {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("starwell-save-\(UUID().uuidString)", isDirectory: true)
+        let first = GameStore(isolated: true, directory: directory)
+        first.press(.right)
+        let x = first.game.x
+        let seed = first.game.seed
+        first.writeSave()
+        let second = GameStore(isolated: true, directory: directory)
+        XCTAssertEqual(second.modeText, "已暂停")
+        XCTAssertEqual(second.game.seed, seed)
+        XCTAssertEqual(second.game.x, x)
+        try? Data("[]".utf8).write(to: directory.appendingPathComponent("save.json"))
+        second.reloadSave()
+        XCTAssertEqual(second.message, "存档已隔离，请重开")
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? []
+        XCTAssertTrue(names.contains { $0.hasPrefix("corrupt-") })
+        second.finish()
+        second.enterBackground()
+        second.finish()
+        XCTAssertEqual(second.loadBook().recent.count, 1)
+    }
+
     func testReferencePhonesKeepHitsInside() {
         let phones = [(375.0, 667.0, 20.0, 0.0), (390.0, 844.0, 59.0, 34.0), (430.0, 932.0, 59.0, 34.0)]
         for phone in phones {

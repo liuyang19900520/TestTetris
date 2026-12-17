@@ -31,7 +31,7 @@ final class FlowUITests: XCTestCase {
         XCTAssertEqual(mode.label, "已暂停")
         shot("pause")
         tap("menu.resume", app)
-        XCTAssertEqual(mode.label, "手动操作")
+        XCTAssertEqual(mode.label, "AI 自动")
         tap("action.start", app)
         tap("menu.restart", app)
         tap("menu.restart", app)

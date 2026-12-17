@@ -151,6 +151,7 @@ final class CoreTests: XCTestCase {
             XCTAssertEqual(metrics.board.width / metrics.cell, 9, accuracy: 0.01)
             XCTAssertEqual(metrics.board.height / metrics.cell, 16, accuracy: 0.01)
             XCTAssertGreaterThanOrEqual(metrics.shell.height - (metrics.screen.height + 16), 214)
+            XCTAssertLessThan(metrics.turnCW.y, metrics.turnCCW.y, "A sits above B")
             for hit in metrics.hits {
                 XCTAssertGreaterThanOrEqual(hit.minSide, 44, "\(phone) \(hit)")
                 XCTAssertTrue(metrics.shell.contains(hit), "\(phone)")
@@ -175,6 +176,50 @@ final class CoreTests: XCTestCase {
                 XCTAssertEqual(Catalog.shared.pieces[rng.nextShape()].id, expected)
             }
         }
+    }
+
+    func testScoreTextAndSpokenBoard() {
+        XCTAssertEqual(ScoreText.sidebar(42), "00000042")
+        XCTAssertEqual(ScoreText.sidebar(99_999_999), "99999999")
+        XCTAssertEqual(ScoreText.sidebar(100_000_000), "100.00M")
+        XCTAssertEqual(ScoreText.full(100_000_000), "100000000")
+        let game = Game.new(seed: 3, id: "speak")
+        XCTAssertTrue(game.spokenSummary.contains("当前"))
+        XCTAssertTrue(game.spokenSummary.contains("预告"))
+        XCTAssertTrue(game.spokenSummary.contains("分数"))
+    }
+
+    func testPadDeadZoneAndDiagonals() {
+        XCTAssertNil(PadSteer.resolve(dx: 4, dy: 3, previous: nil))
+        XCTAssertNil(PadSteer.resolve(dx: 12, dy: 12, previous: nil))
+        XCTAssertEqual(PadSteer.resolve(dx: 12, dy: 12, previous: .left), .left)
+        XCTAssertEqual(PadSteer.resolve(dx: -20, dy: 4, previous: nil), .left)
+        XCTAssertEqual(PadSteer.resolve(dx: 3, dy: 20, previous: .left), .down)
+        XCTAssertEqual(PadSteer.resolve(dx: 2, dy: -30, previous: nil), .up)
+    }
+
+    func testReplayPlaysAcceptedEventsWithoutWritingRecords() {
+        var game = Game.new(seed: 9, id: "replay")
+        var tape = ReplayTape(game: game)
+        game.advance(milliseconds: 180)
+        let clock = game.clock
+        let moved = game.apply(.left)
+        XCTAssertFalse(moved.invalid)
+        tape.accept(clock: clock, action: "left", wishID: nil, auto: false, board: nil, pieces: game.pieces, game: game)
+        _ = game.replaceActive(shape: Catalog.shared.index("O")!)
+        tape.accept(clock: game.clock, action: "wish", wishID: "O", auto: false, board: nil, pieces: game.pieces, game: game)
+        let played = tape.playback()
+        XCTAssertEqual(played.shapeID, "O")
+        XCTAssertEqual(played.x, game.x)
+        let book = RecordBook()
+        let before = book
+        _ = tape.playback()
+        XCTAssertEqual(book, before)
+        game.pieces = 2000
+        tape.accept(clock: game.clock, action: "hardDrop", wishID: nil, auto: true, board: game.board.checksum, pieces: 2000, game: game)
+        XCTAssertTrue(tape.fragment)
+        XCTAssertTrue(tape.events.isEmpty)
+        XCTAssertEqual(tape.origin.pieces, 2000)
     }
 }
 

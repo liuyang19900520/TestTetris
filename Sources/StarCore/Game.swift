@@ -53,6 +53,7 @@ public struct Game: Sendable, Equatable, Codable {
     public var autoLocks: Int
     public var policyChanges: Int
     public var wished: Bool
+    public var lastClearedRows: [Int]
 
     public static func new(seed: UInt64, id: String = UUID().uuidString) -> Game {
         var rng = SplitMix64(state: seed)
@@ -116,8 +117,15 @@ public struct Game: Sendable, Equatable, Codable {
             manualMoves: 0,
             autoLocks: 0,
             policyChanges: 0,
-            wished: false
+            wished: false,
+            lastClearedRows: []
         )
+    }
+
+    public var spokenSummary: String {
+        let current = Catalog.shared.pieces[shape].name
+        let next = Catalog.shared.pieces[preview].name
+        return "高度 \(board.maxHeight)，当前 \(current)，预告 \(next)，分数 \(score)"
     }
 
     public var level: Int { 1 + lines / 8 }
@@ -323,9 +331,11 @@ public struct Game: Sendable, Equatable, Codable {
         var keptRows: [UInt16] = []
         var keptColors: [[UInt8]] = []
         var cleared = 0
+        var clearedRows: [Int] = []
         for y in 0..<Spec.height {
             if board.rows[y] == Spec.fullRow {
                 cleared += 1
+                clearedRows.append(y)
             } else {
                 keptRows.append(board.rows[y])
                 keptColors.append(Array(colors[(y * Spec.width)..<((y + 1) * Spec.width)]))
@@ -342,6 +352,7 @@ public struct Game: Sendable, Equatable, Codable {
         }
         board = next
         colors = nextColors
+        lastClearedRows = clearedRows
         score += 50 * cleared * (cleared + 1)
         lines += cleared
         pieces += 1

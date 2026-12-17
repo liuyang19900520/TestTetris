@@ -85,9 +85,9 @@ public enum ConsoleLayout {
         let padDrop = Box(x: padLeft.maxX + 6, y: padTop, width: 48, height: 48)
         let padSoft = Box(x: padDrop.x, y: padTop + padHeight - 48, width: 48, height: 48)
         let padRight = Box(x: padDrop.maxX + 6, y: padLeft.y, width: 48, height: 48)
-        let faceY = min(padTop + max(0, (padHeight - 66) / 2), start.y - 70)
-        let turnCW = Box(x: shell.maxX - 16 - 66, y: faceY, width: 66, height: 66)
-        let turnCCW = Box(x: turnCW.x - 74, y: faceY, width: 66, height: 66)
+        let face = 52.0
+        let turnCW = Box(x: shell.maxX - 14 - face, y: padTop, width: face, height: face)
+        let turnCCW = Box(x: turnCW.x - face - 8, y: min(padTop + 24, start.y - 8 - face), width: face, height: face)
         return ConsoleMetrics(
             shell: shell, screen: screen, board: board, cell: cell, sidebar: sidebar, message: message,
             autoKey: autoKey, wishKey: wishKey, padLeft: padLeft, padRight: padRight, padSoft: padSoft,

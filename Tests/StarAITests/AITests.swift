@@ -134,10 +134,95 @@ final class AITests: XCTestCase {
         XCTAssertNotEqual(other.x, zero.x)
     }
 
+    func testSurvivalBeatsAHigherScoringDeath() {
+        let dead = sample(lines: 4, dead: true, q: 9)
+        let live = sample(lines: 0, dead: false, q: 0.2)
+        let best = Decide.auto([dead, live]) { $0.q }
+        XCTAssertEqual(best?.dead, false)
+        XCTAssertEqual(best?.lines, 0)
+    }
+
+    func testPlanRaceUsesBackupWithoutWaitingOutThePrimary() async {
+        let started = ContinuousClock.now
+        let outcome = await PlanRace.run(
+            primary: { () -> Int? in
+                Thread.sleep(forTimeInterval: 0.35)
+                return 1
+            },
+            backup: { 2 },
+            primaryLimit: .milliseconds(40),
+            backupLimit: .milliseconds(80)
+        )
+        XCTAssertEqual(outcome.value, 2)
+        XCTAssertTrue(outcome.usedBackup)
+        XCTAssertFalse(outcome.gaveUp)
+        XCTAssertLessThan(started.duration(to: .now), .milliseconds(250))
+        let fast = await PlanRace.run(primary: { 7 }, backup: { 8 }, primaryLimit: .milliseconds(50), backupLimit: .milliseconds(50))
+        XCTAssertEqual(fast.value, 7)
+        XCTAssertFalse(fast.usedBackup)
+        let stalled = ContinuousClock.now
+        let none = await PlanRace.run(
+            primary: { () -> Int? in
+                Thread.sleep(forTimeInterval: 0.3)
+                return 1
+            },
+            backup: { () -> Int? in
+                Thread.sleep(forTimeInterval: 0.3)
+                return 2
+            },
+            primaryLimit: .milliseconds(30),
+            backupLimit: .milliseconds(30)
+        )
+        XCTAssertNil(none.value)
+        XCTAssertTrue(none.gaveUp)
+        XCTAssertLessThan(stalled.duration(to: .now), .milliseconds(200))
+    }
+
+    func testTwentySeedsMatchWhenPlaybackSpeedChanges() {
+        for seed in 0..<20 {
+            let first = autoplay(seed: UInt64(seed), limit: 80)
+            let second = autoplay(seed: UInt64(seed), limit: 80)
+            XCTAssertEqual(first.lines, second.lines, "seed \(seed)")
+            XCTAssertEqual(first.score, second.score, "seed \(seed)")
+            XCTAssertEqual(first.board, second.board, "seed \(seed)")
+        }
+        var book = RecordBook()
+        for index in 0..<60 {
+            var game = Game.new(seed: UInt64(index), id: "book-\(index)")
+            game.score = index
+            book.record(RunSummary(game: game, policy: "规则助手"))
+        }
+        XCTAssertEqual(book.recent.count, 50)
+    }
+
     func testHandTargets() {
         XCTAssertEqual(TD.target(reward: 1, dead: false, bootstrap: 4), 4.88, accuracy: 1e-5)
         XCTAssertEqual(TD.target(reward: -5, dead: true, bootstrap: 9), -5, accuracy: 1e-5)
     }
+}
+
+private func sample(lines: Int, dead: Bool, q: Float) -> Placement {
+    Placement(
+        shape: 0, orientation: 0, x: 0, y: 0, moves: [], board: Board(),
+        lines: lines, dead: dead, holes: 0, maxHeight: 0, bumpiness: 0, heightSum: 0,
+        reward: dead ? -5 : Float(lines * (lines + 1)) / 2,
+        features: [Float](repeating: 0, count: Spec.features), q: q
+    )
+}
+
+private func autoplay(seed: UInt64, limit: Int) -> Game {
+    var game = Game.new(seed: seed, id: "speed-\(seed)")
+    var steps = 0
+    while game.alive && steps < limit {
+        steps += 1
+        if game.phase == .ready { game.phase = .playing }
+        guard let choice = Actor.chooseAuto(from: game, policy: .heuristic, net: nil) else { break }
+        for move in choice.0.moves {
+            _ = game.apply(move.command, manual: false)
+        }
+        _ = game.apply(.hardDrop, manual: false)
+    }
+    return game
 }
 
 func repoRoot() -> URL {

@@ -27,6 +27,8 @@ struct ConsoleView: View {
                 if store.showObserve { observeMenu }
             }
             .frame(width: geo.size.width, height: geo.size.height)
+            .onAppear { store.reduceMotion = reduceMotion }
+            .onChange(of: reduceMotion) { _, value in store.reduceMotion = value }
         }
         .background(Color(red: 0.09, green: 0.10, blue: 0.19))
         .ignoresSafeArea()
@@ -115,9 +117,22 @@ struct ConsoleView: View {
                 }
             }
             let ghost = ghostCells()
+            let starred = store.suggestion != nil
             for spot in ghost where !store.game.board.occupied(spot.x, spot.y) {
-                let rect = CGRect(x: Double(spot.x) * cell + 1, y: Double(spot.y) * cell + 1, width: cell - 2.6, height: cell - 2.6)
-                context.stroke(Path(roundedRect: rect, cornerRadius: 2), with: .color(Palette.mint.opacity(0.85)), lineWidth: 1.4)
+                if starred {
+                    star(context, x: spot.x, y: spot.y, cell: cell)
+                } else {
+                    let rect = CGRect(x: Double(spot.x) * cell + 1, y: Double(spot.y) * cell + 1, width: cell - 2.6, height: cell - 2.6)
+                    context.stroke(Path(roundedRect: rect, cornerRadius: 2), with: .color(Palette.mint.opacity(0.85)), style: StrokeStyle(lineWidth: 1.2, dash: [3, 2]))
+                }
+            }
+            if !reduceMotion {
+                for row in store.burstRows {
+                    for x in 0..<Spec.width {
+                        let rect = CGRect(x: Double(x) * cell + 2, y: Double(row) * cell + 2, width: max(2, cell * 0.28), height: max(2, cell * 0.28))
+                        context.fill(Path(ellipseIn: rect), with: .color(Palette.gold.opacity(0.9)))
+                    }
+                }
             }
             for y in 0..<Spec.height {
                 for x in 0..<Spec.width where store.game.board.occupied(x, y) {
@@ -136,9 +151,30 @@ struct ConsoleView: View {
         .background(Palette.well)
         .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color(red: 0.32, green: 0.35, blue: 0.50), lineWidth: 2))
         .position(x: board.x + board.width / 2 - metrics.screen.x, y: board.y + board.height / 2 - metrics.screen.y)
+        .offset(x: store.burstRows.isEmpty || reduceMotion ? 0 : 2)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.07).repeatCount(2, autoreverses: true), value: store.burstRows)
         .accessibilityElement()
         .accessibilityIdentifier("board")
         .accessibilityLabel("棋盘")
+        .accessibilityValue(store.game.spokenSummary)
+    }
+
+    private func star(_ context: GraphicsContext, x: Int, y: Int, cell: Double) {
+        let cx = Double(x) * cell + cell / 2
+        let cy = Double(y) * cell + cell / 2
+        let outer = cell * 0.38
+        let inner = cell * 0.16
+        var path = Path()
+        for point in 0..<10 {
+            let radius = point.isMultiple(of: 2) ? outer : inner
+            let angle = Double(point) * .pi / 5 - .pi / 2
+            let px = cx + cos(angle) * radius
+            let py = cy + sin(angle) * radius
+            if point == 0 { path.move(to: CGPoint(x: px, y: py)) }
+            else { path.addLine(to: CGPoint(x: px, y: py)) }
+        }
+        path.closeSubpath()
+        context.stroke(path, with: .color(Palette.gold), style: StrokeStyle(lineWidth: 1.2, dash: [2, 2]))
     }
 
     private func block(_ context: GraphicsContext, x: Int, y: Int, cell: Double, color: Color) {
@@ -162,7 +198,7 @@ struct ConsoleView: View {
         let compact = typeSize.isAccessibilitySize
         return VStack(alignment: .leading, spacing: compact ? 2 : 4) {
             label("SCORE")
-            Text(String(format: "%08d", store.game.score))
+            Text(ScoreText.sidebar(store.game.score))
                 .font(.system(size: compact ? 14 : 18, weight: .bold, design: .monospaced))
                 .foregroundStyle(Palette.gold)
                 .minimumScaleFactor(0.5)
@@ -262,7 +298,19 @@ struct ConsoleView: View {
         }
         .buttonStyle(PressStyle(reduceMotion: reduceMotion))
         .accessibilityIdentifier(id)
+        .accessibilityLabel(wish ? "心想事成" : "自动玩")
+        .accessibilityValue(wish ? (store.game.wishAvailable ? "可用" : "下一块可用") : (store.autoOn ? "已开启" : "已关闭"))
         .position(x: box.x + box.width / 2, y: box.y + box.height / 2)
+    }
+
+    private func directionLabel(_ command: Command) -> String {
+        switch command {
+        case .left: return "向左"
+        case .right: return "向右"
+        case .down: return "向下"
+        case .hardDrop: return "硬降"
+        default: return command.rawValue
+        }
     }
 
     private func padWell(_ metrics: ConsoleMetrics) -> some View {
@@ -277,21 +325,25 @@ struct ConsoleView: View {
     }
 
     private func pad(_ metrics: ConsoleMetrics) -> some View {
-        let buttons: [(Box, String, String, Command)] = [
+            let buttons: [(Box, String, String, Command)] = [
             (metrics.padDrop, "▲", "pad.drop", .hardDrop),
             (metrics.padLeft, "◀", "pad.left", .left),
             (metrics.padRight, "▶", "pad.right", .right),
             (metrics.padSoft, "▼", "pad.soft", .down),
         ]
+        let centerX = (metrics.padLeft.x + metrics.padRight.maxX) / 2
+        let centerY = (metrics.padDrop.y + metrics.padSoft.maxY) / 2
         return ZStack {
             ForEach(Array(buttons.enumerated()), id: \.offset) { _, item in
-                hold(item.0, title: item.1, id: item.2, command: item.3)
+                hold(item.0, title: item.1, id: item.2, command: item.3, centerX: centerX, centerY: centerY)
             }
         }
     }
 
-    private func hold(_ box: Box, title: String, id: String, command: Command) -> some View {
-        HoldButton(identifier: id, label: title, command: command, store: store) {
+    private func hold(_ box: Box, title: String, id: String, command: Command, centerX: Double, centerY: Double) -> some View {
+        HoldButton(identifier: id, label: directionLabel(command), command: command, store: store, onDrag: { localX, localY in
+            store.steer(dx: box.x + Double(localX) - centerX, dy: box.y + Double(localY) - centerY)
+        }) {
             RoundedRectangle(cornerRadius: 6, style: .continuous)
                 .fill(Palette.padKey)
                 .overlay(Text(title).font(.system(size: 16, weight: .bold)).foregroundStyle(Palette.caption))
@@ -326,9 +378,7 @@ struct ConsoleView: View {
                     .foregroundStyle(.white)
             }
             .allowsHitTesting(false)
-            HoldControl(identifier: "action.start", label: "开始或暂停") {
-                store.pressStart()
-            } up: {}
+            HoldControl(identifier: "action.start", label: "开始或暂停", down: { store.pressStart() }, up: {}, drag: { _, _ in })
         }
         .frame(width: box.width, height: max(box.height, 44))
         .position(x: box.x + box.width / 2, y: box.y + box.height / 2)
@@ -337,6 +387,7 @@ struct ConsoleView: View {
     private var pauseMenu: some View {
         menuCard(title: "已暂停") {
             Text(store.message).font(.subheadline)
+            Text("分数 \(ScoreText.full(store.game.score))").font(.caption.monospaced())
             speedRow
             Toggle("声音", isOn: $store.soundOn).onChange(of: store.soundOn) { _, _ in store.saveSettings() }
             Toggle("震动", isOn: $store.hapticsOn).onChange(of: store.hapticsOn) { _, _ in store.saveSettings() }
@@ -349,6 +400,14 @@ struct ConsoleView: View {
             }
             .buttonStyle(.borderedProminent)
             Button("查看 AI") { store.showObserve = true }
+            #if DEBUG
+            HStack {
+                Button("随机") { store.selectPolicy(.random) }
+                Button("规则") { store.selectPolicy(.heuristic) }
+                Button("网络") { store.selectPolicy(.network) }
+            }
+            .font(.caption.bold())
+            #endif
         }
     }
 
@@ -367,8 +426,9 @@ struct ConsoleView: View {
     private var resultMenu: some View {
         menuCard(title: "本局结束") {
             if let result = store.result {
-                Text("分数 \(result.score) · 行数 \(result.lines)")
-                Text("块 \(result.pieces) · 愿望 \(result.wishes) · \(result.policy)")
+                Text("分数 \(ScoreText.full(result.score)) · 行数 \(result.lines)")
+                Text("块 \(result.pieces) · 愿望 \(result.wishes) · 自动 \(result.autoLocks)")
+                Text(result.policy)
                 Text(categoryName(result.category)).foregroundStyle(Palette.mint)
             }
             HStack {
@@ -389,7 +449,15 @@ struct ConsoleView: View {
                 Text(reason).foregroundStyle(Palette.gold)
             }
             if let observation = store.observation {
-                Text(observation.summary).font(.caption)
+                Text("候选 \(observation.candidates) · 可消 \(observation.lines) 行")
+                Text("即时 \(String(format: "%.2f", observation.reward)) · 估值 \(String(format: "%.2f", observation.value)) · Q \(String(format: "%.2f", observation.q))")
+                    .font(.caption.monospaced())
+                ForEach(Array(observation.top.enumerated()), id: \.offset) { index, spot in
+                    Text("\(index + 1). \(spot.name) 消 \(spot.lines) 行")
+                        .font(.caption)
+                }
+                Text(observation.reason).font(.caption)
+                Text(observation.summary).font(.caption2)
             }
             Button("关闭") { store.showObserve = false }
         }
@@ -424,16 +492,19 @@ private struct HoldButton<Content: View>: View {
     var label: String
     var command: Command
     var store: GameStore
+    var onDrag: (CGFloat, CGFloat) -> Void
     @ViewBuilder var content: () -> Content
 
     var body: some View {
         content()
             .overlay {
-                HoldControl(identifier: identifier, label: label) {
-                    store.beginRepeat(command)
-                } up: {
-                    store.endRepeat()
-                }
+                HoldControl(
+                    identifier: identifier,
+                    label: label,
+                    down: { store.beginRepeat(command) },
+                    up: { store.endRepeat() },
+                    drag: onDrag
+                )
             }
     }
 }
@@ -443,15 +514,19 @@ private struct HoldControl: UIViewRepresentable {
     var label: String
     var down: () -> Void
     var up: () -> Void
+    var drag: (CGFloat, CGFloat) -> Void
 
-    func makeCoordinator() -> Coordinator { Coordinator(down: down, up: up) }
+    func makeCoordinator() -> Coordinator { Coordinator(down: down, up: up, drag: drag) }
 
     func makeUIView(context: Context) -> UIButton {
         let button = UIButton(type: .custom)
         button.accessibilityIdentifier = identifier
         button.accessibilityLabel = label
         button.addTarget(context.coordinator, action: #selector(Coordinator.pressed), for: .touchDown)
-        button.addTarget(context.coordinator, action: #selector(Coordinator.released), for: [.touchUpInside, .touchUpOutside, .touchCancel, .touchDragExit])
+        button.addTarget(context.coordinator, action: #selector(Coordinator.released), for: [.touchUpInside, .touchUpOutside, .touchCancel])
+        let pan = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.dragged(_:)))
+        pan.cancelsTouchesInView = false
+        button.addGestureRecognizer(pan)
         return button
     }
 
@@ -460,6 +535,7 @@ private struct HoldControl: UIViewRepresentable {
         button.accessibilityLabel = label
         context.coordinator.down = down
         context.coordinator.up = up
+        context.coordinator.drag = drag
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIButton, context: Context) -> CGSize? {
@@ -469,12 +545,19 @@ private struct HoldControl: UIViewRepresentable {
     final class Coordinator: NSObject {
         var down: () -> Void
         var up: () -> Void
-        init(down: @escaping () -> Void, up: @escaping () -> Void) {
+        var drag: (CGFloat, CGFloat) -> Void
+        init(down: @escaping () -> Void, up: @escaping () -> Void, drag: @escaping (CGFloat, CGFloat) -> Void) {
             self.down = down
             self.up = up
+            self.drag = drag
         }
         @objc func pressed() { down() }
         @objc func released() { up() }
+        @objc func dragged(_ gesture: UIPanGestureRecognizer) {
+            guard let view = gesture.view else { return }
+            let point = gesture.location(in: view)
+            drag(point.x, point.y)
+        }
     }
 }
 
@@ -483,7 +566,8 @@ private struct PressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .scaleEffect(!reduceMotion && configuration.isPressed ? 0.96 : 1)
-            .offset(y: configuration.isPressed ? 2 : 0)
+            .offset(y: configuration.isPressed ? 3 : 0)
+            .shadow(color: .black.opacity(configuration.isPressed ? 0 : 0.28), radius: configuration.isPressed ? 0 : 2, y: configuration.isPressed ? 0 : 3)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.07), value: configuration.isPressed)
     }
 }

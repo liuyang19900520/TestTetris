@@ -36,6 +36,13 @@ public struct Board: Sendable, Equatable, Hashable, Codable {
     public var checksum: String {
         rows.map { String(format: "%03x", $0) }.joined()
     }
+
+    public var maxHeight: Int {
+        for y in rows.indices where rows[y] != 0 {
+            return Spec.height - y
+        }
+        return 0
+    }
 }
 
 public enum Kinematics {
