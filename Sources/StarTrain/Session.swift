@@ -117,6 +117,7 @@ struct Session: Codable {
     var codeVersion: String
     var validationInterval = 25_000
     var pieceCap = 2_000
+    var warmupSteps = 100_000
 
     init(codeVersion: String) {
         let zeros1 = [Float](repeating: 0, count: Spec.hidden * Spec.features)
@@ -149,14 +150,17 @@ struct Session: Codable {
                 prev = nil
                 break
             }
+            let teaching = steps < warmupSteps
+            let labeled = teaching ? (Decide.auto(safe, score: Decide.heuristic) ?? greedy) : greedy
             if let prev {
-                let bootstrap = greedy.dead ? 0 : self.target.forward(greedy.features)
-                batch.append(Sample(features: prev, target: TD.target(reward: greedy.reward, dead: greedy.dead, bootstrap: bootstrap)))
+                let bootstrap = labeled.dead ? 0 : self.target.forward(labeled.features)
+                batch.append(Sample(features: prev, target: TD.target(reward: labeled.reward, dead: labeled.dead, bootstrap: bootstrap)))
                 if batch.count >= 64 { try learn() }
             }
-            let epsilon = Self.epsilon(steps: steps)
             let picked: Placement
-            if explore.nextUnit() < epsilon {
+            if teaching {
+                picked = labeled
+            } else if explore.nextUnit() < Self.epsilon(steps: steps) {
                 picked = safe[Int(explore.next() % UInt64(safe.count))]
             } else {
                 picked = greedy
