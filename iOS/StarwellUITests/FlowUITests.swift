@@ -1,0 +1,111 @@
+import XCTest
+
+final class FlowUITests: XCTestCase {
+    func testReadyManualAutoWishPauseAndRestart() {
+        let app = launch(["--reset-save", "--disable-animations", "--model-mode", "heuristic", "--seed", "7"])
+        let mode = app.descendants(matching: .any)["hud.mode"]
+        XCTAssertTrue(mode.waitForExistence(timeout: 8))
+        XCTAssertEqual(mode.label, "准备")
+        shot("ready")
+
+        tap("pad.left", app)
+        XCTAssertEqual(mode.label, "手动操作")
+        shot("manual")
+        tap("pad.right", app)
+        tap("pad.soft", app)
+        tap("pad.drop", app)
+        tap("turn.cw", app)
+        tap("turn.ccw", app)
+        app.descendants(matching: .any)["pad.left"].press(forDuration: 0.35)
+
+        tap("action.wish", app)
+        let message = app.descendants(matching: .any)["hud.message"]
+        let showed = expectation(for: NSPredicate(format: "label CONTAINS '换' OR label CONTAINS '合适' OR label CONTAINS '可用' OR label CONTAINS '没有'"), evaluatedWith: message)
+        wait(for: [showed], timeout: 20)
+        shot("wish")
+
+        tap("action.auto", app)
+        XCTAssertEqual(mode.label, "AI 自动")
+        shot("auto")
+        tap("action.start", app)
+        XCTAssertEqual(mode.label, "已暂停")
+        shot("pause")
+        tap("menu.resume", app)
+        XCTAssertEqual(mode.label, "手动操作")
+        tap("action.start", app)
+        tap("menu.restart", app)
+        tap("menu.restart", app)
+        XCTAssertEqual(mode.label, "准备")
+    }
+
+    func testEndedRetryAndMissingModelLabel() {
+        let app = launch(["--reset-save", "--disable-animations", "--fixture", "ended", "--model-mode", "missing"])
+        let mode = app.descendants(matching: .any)["hud.mode"]
+        XCTAssertTrue(mode.waitForExistence(timeout: 8))
+        XCTAssertEqual(mode.label, "结束")
+        XCTAssertEqual(app.descendants(matching: .any)["hud.policy"].label, "规则助手")
+        shot("ended")
+        tap("result.retry", app)
+        XCTAssertEqual(mode.label, "准备")
+    }
+
+    func testCorruptModelStaysLabeled() {
+        let app = launch(["--reset-save", "--disable-animations", "--model-mode", "corrupt"])
+        XCTAssertEqual(app.descendants(matching: .any)["hud.policy"].label, "规则助手")
+        tap("action.start", app)
+        app.buttons["查看 AI"].tap()
+        XCTAssertTrue(app.staticTexts["权重损坏"].waitForExistence(timeout: 3))
+    }
+
+    func testHitsFitTheRunningSimulator() {
+        let app = launch(["--reset-save", "--disable-animations", "--model-mode", "heuristic"])
+        let ids = ["action.auto", "action.wish", "pad.left", "pad.right", "pad.soft", "pad.drop", "turn.cw", "turn.ccw", "action.start"]
+        var frames: [CGRect] = []
+        let window = app.windows.firstMatch.frame
+        for id in ids {
+            let element = app.descendants(matching: .any)[id]
+            XCTAssertTrue(element.waitForExistence(timeout: 5), id)
+            XCTAssertTrue(element.isHittable, id)
+            XCTAssertGreaterThanOrEqual(element.frame.width, 44, id)
+            XCTAssertGreaterThanOrEqual(element.frame.height, 44, id)
+            XCTAssertTrue(window.contains(element.frame), id)
+            for other in frames {
+                XCTAssertFalse(element.frame.intersects(other), id)
+            }
+            frames.append(element.frame)
+        }
+    }
+
+    func testLargeTextAndBothAppearancesStayReachable() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--reset-save", "--disable-animations", "--model-mode", "heuristic", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+        XCUIDevice.shared.appearance = .dark
+        app.launch()
+        let start = app.descendants(matching: .any)["action.start"]
+        XCTAssertTrue(start.waitForExistence(timeout: 8))
+        XCTAssertTrue(start.isHittable)
+        XCUIDevice.shared.appearance = .light
+        XCTAssertTrue(start.isHittable)
+        XCUIDevice.shared.appearance = .dark
+    }
+
+    private func launch(_ arguments: [String]) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = arguments
+        app.launch()
+        return app
+    }
+
+    private func tap(_ identifier: String, _ app: XCUIApplication) {
+        let element = app.descendants(matching: .any)[identifier]
+        XCTAssertTrue(element.waitForExistence(timeout: 5), identifier)
+        element.tap()
+    }
+
+    private func shot(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}

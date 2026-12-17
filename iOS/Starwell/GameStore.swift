@@ -1,0 +1,558 @@
+import AVFoundation
+import Foundation
+import Observation
+import StarAI
+import StarCore
+import UIKit
+
+@MainActor
+@Observable
+final class GameStore {
+    var game: Game
+    var message = "按方向键开始 · 或试试自动玩"
+    var autoOn = false
+    var speed = 1.0
+    var continuous = false
+    var soundOn = true
+    var hapticsOn = true
+    var policyName = "规则助手"
+    var modelID = "无"
+    var fallbackReason: String?
+    var suggestion: Placement?
+    var observation: Readout?
+    var showPause = false
+    var showObserve = false
+    var confirmRestart = false
+    var ended = false
+    var result: RunSummary?
+    var animations = true
+    private var net: ValueNet?
+    private var policy = Policy.heuristic
+    private var gate = PlanGate()
+    private var autoTask: Task<Void, Never>?
+    private var repeatTask: Task<Void, Never>?
+    private var saveTask: Task<Void, Never>?
+    private var ticker: Task<Void, Never>?
+    private var lastTick = ContinuousClock.now
+    private var foreground = true
+    private let directory: URL
+    private let isolated: Bool
+
+    init(isolated: Bool = false) {
+        self.isolated = isolated
+        if isolated {
+            directory = FileManager.default.temporaryDirectory
+                .appendingPathComponent("starwell-\(UUID().uuidString)", isDirectory: true)
+        } else {
+            directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+                .appendingPathComponent("Starwell", isDirectory: true)
+        }
+        game = Game.new(seed: UInt64(Date().timeIntervalSince1970 * 1000), id: UUID().uuidString)
+        guard !isolated else {
+            policyName = "规则助手"
+            return
+        }
+        loadSettings()
+        loadModel()
+        var reset = false
+        #if DEBUG
+        reset = applyLaunch()
+        #endif
+        if !reset, let saved = loadSave() {
+            game = saved.game
+            modelID = saved.modelID
+            showPause = true
+            message = "已暂停 · 按 START 继续"
+            if game.phase == .playing || game.phase == .ready { game.phase = .paused }
+        }
+        ticker = Task { await tick() }
+    }
+
+    var modeText: String {
+        if ended || game.phase == .ended { return "结束" }
+        if showPause || game.phase == .paused { return "已暂停" }
+        if autoOn { return "AI 自动" }
+        if game.phase == .ready { return "准备" }
+        return "手动操作"
+    }
+
+    var wishText: String { game.wishAvailable ? "心想事成" : "下一块可用" }
+    var level: Int { 1 + game.lines / 8 }
+
+    func press(_ command: Command) {
+        guard foreground, !ended else { return }
+        if autoOn { stopAuto(message: "已切回手动") }
+        suggestion = nil
+        if game.phase == .paused { return }
+        let effect = game.apply(command, manual: true)
+        if effect.locked {
+            lockedFeedback(effect.lines)
+            persist(immediate: true)
+        } else if command == .left || command == .right || command == .cw || command == .ccw || command == .down {
+            Haptics.tap(.light, enabled: hapticsOn)
+            persist(immediate: false)
+        }
+        if !game.alive { finish() }
+        else if game.phase == .playing { message = command == .hardDrop ? "硬降" : "手动操作" }
+    }
+
+    func beginRepeat(_ command: Command) {
+        press(command)
+        guard command == .left || command == .right || command == .down else { return }
+        let initial = command == .down ? 0 : 180
+        let interval = command == .down ? 45 : 65
+        repeatTask?.cancel()
+        repeatTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(initial))
+            while !Task.isCancelled {
+                guard let self else { return }
+                if self.game.phase != .playing || self.autoOn { return }
+                self.press(command)
+                try? await Task.sleep(for: .milliseconds(interval))
+            }
+        }
+    }
+
+    func endRepeat() { repeatTask?.cancel() }
+
+    func toggleAuto() {
+        if autoOn {
+            stopAuto(message: "已切回手动")
+            return
+        }
+        guard game.alive, !showPause, game.phase != .ended else { return }
+        autoOn = true
+        if game.phase == .ready { game.phase = .playing }
+        message = "本地模型接管 · 再按交还控制"
+        let version = gate.bump()
+        autoTask = Task { await runAuto(version: version) }
+    }
+
+    func wish() {
+        guard game.alive, !showPause, !ended else { return }
+        guard game.wishAvailable else {
+            message = "下一块可用"
+            return
+        }
+        let version = gate.bump()
+        autoTask?.cancel()
+        let snapshot = game
+        let chosenPolicy: Policy = policy == .random ? .heuristic : policy
+        let network = net
+        let resumeAuto = autoOn
+        Task {
+            let choice = await Task.detached(priority: .userInitiated) {
+                Actor.chooseWish(from: snapshot, policy: chosenPolicy, net: network)
+            }.value
+            guard gate.version == version else { return }
+            guard let choice else {
+                message = "没有可换的块"
+                return
+            }
+            let same = choice.0.shape == snapshot.shape
+            guard game.replaceActive(shape: choice.0.shape) else {
+                message = "没有可换的块"
+                return
+            }
+            observation = choice.1
+            message = same ? "这块已最合适" : "换成\(choice.0.shapeID) · 可消 \(choice.0.lines) 行"
+            Tone.play(.wish, enabled: soundOn)
+            Haptics.tap(.medium, enabled: hapticsOn)
+            persist(immediate: true)
+            if resumeAuto {
+                await play(choice.0, version: version)
+                guard gate.version == version, autoOn, game.alive else { return }
+                autoTask = Task { await runAuto(version: version) }
+            } else {
+                suggestion = choice.0
+                try? await Task.sleep(for: .milliseconds(animations ? 1200 : 40))
+                if gate.version == version { suggestion = nil }
+            }
+        }
+    }
+
+    func pressStart() {
+        if ended || game.phase == .ended { return }
+        if showPause || game.phase == .paused {
+            resume()
+        } else {
+            stopAuto(message: "已暂停 · 再按 START 继续")
+            if game.phase == .ready { game.phase = .playing }
+            game.phase = .paused
+            showPause = true
+            confirmRestart = false
+            persist(immediate: true)
+        }
+    }
+
+    func resume() {
+        guard game.alive else { return }
+        showPause = false
+        showObserve = false
+        confirmRestart = false
+        game.phase = .playing
+        message = "继续游戏"
+        foreground = true
+        lastTick = ContinuousClock.now
+    }
+
+    func askRestart() {
+        if confirmRestart { restart(sameSeed: false) }
+        else { confirmRestart = true }
+    }
+
+    func restart(sameSeed: Bool) {
+        stopAuto(message: "按方向键开始 · 或试试自动玩")
+        let seed = sameSeed ? game.seed : UInt64(Date().timeIntervalSince1970 * 1000)
+        begin(seed: seed)
+    }
+
+    func enterBackground() {
+        foreground = false
+        lastTick = ContinuousClock.now
+        if autoOn { stopAuto(message: "已暂停") }
+        if game.alive, game.phase == .playing || game.phase == .ready {
+            if game.phase == .ready { game.phase = .playing }
+            game.phase = .paused
+            showPause = true
+        }
+        persist(immediate: true)
+    }
+
+    func setSpeed(_ next: Double) {
+        speed = next
+        saveSettings()
+    }
+
+    private func begin(seed: UInt64) {
+        game = Game.new(seed: seed, id: UUID().uuidString)
+        ended = false
+        result = nil
+        showPause = false
+        showObserve = false
+        confirmRestart = false
+        suggestion = nil
+        autoOn = false
+        removeSave()
+        message = "按方向键开始 · 或试试自动玩"
+        lastTick = ContinuousClock.now
+        foreground = true
+    }
+
+    private func stopAuto(message text: String) {
+        autoOn = false
+        _ = gate.bump()
+        autoTask?.cancel()
+        message = text
+    }
+
+    private func runAuto(version: Int) async {
+        while !Task.isCancelled && autoOn && gate.version == version && game.alive && foreground && !showPause {
+            let snapshot = game
+            let chosen = policy
+            let network = net
+            let started = ContinuousClock.now
+            let choice = await Task.detached(priority: .userInitiated) {
+                Actor.chooseAuto(from: snapshot, policy: chosen, net: network)
+            }.value
+            guard gate.version == version, autoOn, game.alive, !showPause else { return }
+            guard let choice else {
+                stopAuto(message: "没有可执行的落点")
+                return
+            }
+            observation = choice.1
+            if let reason = choice.1.fallback { fallbackReason = reason }
+            let elapsed = started.duration(to: .now)
+            if network != nil, elapsed > .milliseconds(100), chosen == .network {
+                fallbackReason = "推理超时，已改用规则助手"
+            }
+            await play(choice.0, version: version)
+            if !game.alive {
+                finish()
+                return
+            }
+        }
+    }
+
+    private func play(_ placement: Placement, version: Int) async {
+        let commands = placement.moves.map(\.command) + [Command.hardDrop]
+        let scale = (animations ? 0.48 : 0.02) / max(speed, 0.25)
+        let gaps = max(commands.count - 1, 1)
+        for (index, command) in commands.enumerated() {
+            let pause = index == commands.count - 1 ? scale * 0.25 : (index == 0 ? 0 : scale * 0.75 / Double(gaps))
+            if pause > 0 { try? await Task.sleep(for: .seconds(pause)) }
+            guard gate.version == version, game.alive, foreground, !showPause else { return }
+            let effect = game.apply(command, manual: false)
+            if effect.locked {
+                lockedFeedback(effect.lines)
+                persist(immediate: true)
+            }
+        }
+    }
+
+    private func finish() {
+        guard !ended else { return }
+        ended = true
+        autoOn = false
+        showPause = false
+        game.phase = .ended
+        let summary = RunSummary(game: game, policy: policyName)
+        result = summary
+        var book = loadBook()
+        book.record(summary)
+        saveBook(book)
+        removeSave()
+        message = "本局结束"
+        Tone.play(.clear, enabled: soundOn)
+        guard continuous, foreground else { return }
+        Task {
+            try? await Task.sleep(for: .seconds(animations ? 2 : 0.05))
+            guard continuous, foreground, ended else { return }
+            begin(seed: UInt64(Date().timeIntervalSince1970 * 1000))
+            autoOn = true
+            message = "本地模型接管 · 再按交还控制"
+            let version = gate.bump()
+            autoTask = Task { await runAuto(version: version) }
+        }
+    }
+
+    private func lockedFeedback(_ lines: Int) {
+        Tone.play(lines > 0 ? .clear : .lock, enabled: soundOn)
+        Haptics.tap(lines > 0 ? .heavy : .medium, enabled: hapticsOn)
+    }
+
+    private func tick() async {
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(16))
+            let now = ContinuousClock.now
+            let elapsed = now - lastTick
+            lastTick = now
+            guard foreground, !autoOn, !showPause, game.phase == .playing else { continue }
+            let ms = Int(elapsed.components.seconds) * 1000 + Int(elapsed.components.attoseconds / 1_000_000_000_000_000)
+            if ms > 0 { game.advance(milliseconds: ms) }
+            if !game.alive { finish() }
+        }
+    }
+
+    private func loadModel() {
+        guard let url = Bundle.main.url(forResource: "value-v1", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let file = try? WeightStore.load(data) else {
+            fallbackReason = "缺少权重"
+            policy = .heuristic
+            policyName = "规则助手"
+            return
+        }
+        net = file.net
+        modelID = file.modelID
+        if manifestEligible() {
+            policy = .network
+            policyName = "价值网络"
+            fallbackReason = nil
+        } else {
+            policy = .heuristic
+            policyName = "规则助手"
+            fallbackReason = "模型未达发布门槛"
+        }
+    }
+
+    private func manifestEligible() -> Bool {
+        guard let url = Bundle.main.url(forResource: "manifest", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }
+        return object["eligible"] as? Bool ?? false
+    }
+
+    private func persist(immediate: Bool) {
+        guard !isolated else { return }
+        saveTask?.cancel()
+        if immediate {
+            writeSave()
+            return
+        }
+        saveTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(500))
+            guard let self, !Task.isCancelled else { return }
+            self.writeSave()
+        }
+    }
+
+    private func writeSave() {
+        guard game.alive, !ended else { return }
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let data = try? JSONEncoder().encode(SavedGame(game: game, modelID: modelID))
+        try? data?.write(to: directory.appendingPathComponent("save.json"), options: Data.WritingOptions.atomic)
+    }
+
+    private func loadSave() -> SavedGame? {
+        let url = directory.appendingPathComponent("save.json")
+        guard let data = try? Data(contentsOf: url) else { return nil }
+        do { return try SavedGame.decode(data) }
+        catch {
+            let bad = directory.appendingPathComponent("corrupt-\(Int(Date().timeIntervalSince1970)).json")
+            try? FileManager.default.moveItem(at: url, to: bad)
+            message = "存档已隔离，请重开"
+            return nil
+        }
+    }
+
+    private func removeSave() {
+        try? FileManager.default.removeItem(at: directory.appendingPathComponent("save.json"))
+    }
+
+    private func loadBook() -> RecordBook {
+        let url = directory.appendingPathComponent("records.json")
+        guard let data = try? Data(contentsOf: url) else { return RecordBook() }
+        return (try? JSONDecoder().decode(RecordBook.self, from: data)) ?? RecordBook()
+    }
+
+    private func saveBook(_ book: RecordBook) {
+        guard !isolated else { return }
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try? JSONEncoder().encode(book).write(to: directory.appendingPathComponent("records.json"), options: Data.WritingOptions.atomic)
+    }
+
+    private func loadSettings() {
+        let url = directory.appendingPathComponent("settings.json")
+        guard let data = try? Data(contentsOf: url),
+              let object = try? JSONDecoder().decode(Settings.self, from: data) else { return }
+        soundOn = object.sound
+        hapticsOn = object.haptics
+        speed = object.speed
+    }
+
+    func saveSettings() {
+        guard !isolated else { return }
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let settings = Settings(sound: soundOn, haptics: hapticsOn, speed: speed)
+        try? JSONEncoder().encode(settings).write(to: directory.appendingPathComponent("settings.json"), options: Data.WritingOptions.atomic)
+    }
+
+    #if DEBUG
+    @discardableResult
+    private func applyLaunch() -> Bool {
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("--disable-animations") { animations = false }
+        if args.contains("--reset-save") {
+            try? FileManager.default.removeItem(at: directory)
+        }
+        if let index = args.firstIndex(of: "--model-mode"), index + 1 < args.count {
+            switch args[index + 1] {
+            case "network":
+                if net != nil {
+                    policy = .network
+                    policyName = "价值网络"
+                } else {
+                    policy = .heuristic
+                    policyName = "规则助手"
+                    fallbackReason = fallbackReason ?? "缺少权重"
+                }
+            case "random":
+                policy = .random
+                policyName = "随机"
+            case "missing":
+                net = nil
+                policy = .heuristic
+                policyName = "规则助手"
+                fallbackReason = "缺少权重"
+            case "corrupt":
+                net = nil
+                policy = .heuristic
+                policyName = "规则助手"
+                fallbackReason = "权重损坏"
+            default:
+                policy = .heuristic
+                policyName = "规则助手"
+            }
+        }
+        if let index = args.firstIndex(of: "--seed"), index + 1 < args.count, let seed = UInt64(args[index + 1]) {
+            begin(seed: seed)
+        }
+        if let index = args.firstIndex(of: "--fixture"), index + 1 < args.count, args[index + 1] == "ended" {
+            game.phase = .ended
+            game.alive = false
+            ended = true
+            result = RunSummary(game: game, policy: policyName)
+            message = "本局结束"
+        }
+        return args.contains("--reset-save")
+    }
+    #endif
+}
+
+private struct Settings: Codable {
+    var sound: Bool
+    var haptics: Bool
+    var speed: Double
+}
+
+enum Tone {
+    enum Kind { case lock, clear, wish }
+    private static var live: [AVAudioPlayer] = []
+
+    static func play(_ kind: Kind, enabled: Bool) {
+        guard enabled else { return }
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+        try? session.setActive(true)
+        let notes: [(Double, Double)]
+        switch kind {
+        case .lock: notes = [(494, 0.045)]
+        case .clear: notes = [(784, 0.05), (988, 0.07)]
+        case .wish: notes = [(659, 0.06), (880, 0.08)]
+        }
+        guard let player = try? AVAudioPlayer(data: wav(notes)) else { return }
+        player.volume = 0.4
+        player.prepareToPlay()
+        player.play()
+        live.removeAll { !$0.isPlaying }
+        live.append(player)
+    }
+
+    private static func wav(_ notes: [(Double, Double)]) -> Data {
+        let rate = 22_050
+        var samples: [Int16] = []
+        for (frequency, seconds) in notes {
+            let count = Int(Double(rate) * seconds)
+            for index in 0..<count {
+                let attack = min(1, Double(index) / 80)
+                let release = min(1, Double(count - index) / 500)
+                let value = sin(2 * Double.pi * frequency * Double(index) / Double(rate)) * attack * release
+                samples.append(Int16(max(-1, min(1, value)) * 12_000))
+            }
+        }
+        var data = Data()
+        let pcm = samples.count * 2
+        data.append(contentsOf: [0x52, 0x49, 0x46, 0x46])
+        data.append(uint32(UInt32(36 + pcm)))
+        data.append(contentsOf: [0x57, 0x41, 0x56, 0x45, 0x66, 0x6D, 0x74, 0x20])
+        data.append(uint32(16))
+        data.append(uint16(1))
+        data.append(uint16(1))
+        data.append(uint32(UInt32(rate)))
+        data.append(uint32(UInt32(rate * 2)))
+        data.append(uint16(2))
+        data.append(uint16(16))
+        data.append(contentsOf: [0x64, 0x61, 0x74, 0x61])
+        data.append(uint32(UInt32(pcm)))
+        for sample in samples { data.append(uint16(UInt16(bitPattern: sample))) }
+        return data
+    }
+
+    private static func uint16(_ value: UInt16) -> Data {
+        var little = value.littleEndian
+        return Data(bytes: &little, count: 2)
+    }
+
+    private static func uint32(_ value: UInt32) -> Data {
+        var little = value.littleEndian
+        return Data(bytes: &little, count: 4)
+    }
+}
+
+enum Haptics {
+    static func tap(_ style: UIImpactFeedbackGenerator.FeedbackStyle, enabled: Bool) {
+        guard enabled else { return }
+        UIImpactFeedbackGenerator(style: style).impactOccurred()
+    }
+}

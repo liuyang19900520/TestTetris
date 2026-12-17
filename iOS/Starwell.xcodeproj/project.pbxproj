@@ -1,0 +1,535 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0F69B6FB40824B2A905F0010 /* StarCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0F69B6FB40824B2A905F000E /* StarCore */; };
+		0F69B6FB40824B2A905F0011 /* StarAI in Frameworks */ = {isa = PBXBuildFile; productRef = 0F69B6FB40824B2A905F000F /* StarAI */; };
+		0F69B6FB40824B2A905F0030 /* StarCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0F69B6FB40824B2A905F000E /* StarCore */; };
+		0F69B6FB40824B2A905F0031 /* StarAI in Frameworks */ = {isa = PBXBuildFile; productRef = 0F69B6FB40824B2A905F000F /* StarAI */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0F69B6FB40824B2A905F001C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0F69B6FB40824B2A905F0001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0F69B6FB40824B2A905F0002;
+			remoteInfo = Starwell;
+		};
+		0F69B6FB40824B2A905F001D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0F69B6FB40824B2A905F0001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0F69B6FB40824B2A905F0002;
+			remoteInfo = Starwell;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0F69B6FB40824B2A905F000A /* Starwell.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Starwell.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0F69B6FB40824B2A905F000B /* StarwellTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StarwellTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0F69B6FB40824B2A905F000C /* StarwellUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StarwellUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		0F69B6FB40824B2A905F0005 /* Starwell */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Starwell; sourceTree = "<group>"; };
+		0F69B6FB40824B2A905F0006 /* StarwellTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = StarwellTests; sourceTree = "<group>"; };
+		0F69B6FB40824B2A905F0007 /* StarwellUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = StarwellUITests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0F69B6FB40824B2A905F0013 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0F69B6FB40824B2A905F0010 /* StarCore in Frameworks */,
+				0F69B6FB40824B2A905F0011 /* StarAI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0F69B6FB40824B2A905F0017 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0F69B6FB40824B2A905F0030 /* StarCore in Frameworks */,
+				0F69B6FB40824B2A905F0031 /* StarAI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0F69B6FB40824B2A905F001A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0F69B6FB40824B2A905F0008 /* */ = {
+			isa = PBXGroup;
+			children = (
+				0F69B6FB40824B2A905F0005 /* Starwell */,
+				0F69B6FB40824B2A905F0006 /* StarwellTests */,
+				0F69B6FB40824B2A905F0007 /* StarwellUITests */,
+				0F69B6FB40824B2A905F0009 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0F69B6FB40824B2A905F0009 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0F69B6FB40824B2A905F000A /* Starwell.app */,
+				0F69B6FB40824B2A905F000B /* StarwellTests.xctest */,
+				0F69B6FB40824B2A905F000C /* StarwellUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0F69B6FB40824B2A905F0002 /* Starwell */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0F69B6FB40824B2A905F0021 /* Build configuration list for PBXNativeTarget "Starwell" */;
+			buildPhases = (
+				0F69B6FB40824B2A905F0012 /* Sources */,
+				0F69B6FB40824B2A905F0013 /* Frameworks */,
+				0F69B6FB40824B2A905F0014 /* Resources */,
+				0F69B6FB40824B2A905F0015 /* Copy model */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				0F69B6FB40824B2A905F0005 /* Starwell */,
+			);
+			name = Starwell;
+			packageProductDependencies = (
+				0F69B6FB40824B2A905F000E /* StarCore */,
+				0F69B6FB40824B2A905F000F /* StarAI */,
+			);
+			productName = Starwell;
+			productReference = 0F69B6FB40824B2A905F000A /* Starwell.app */;
+			productType = "com.apple.product-type.application";
+		};
+		0F69B6FB40824B2A905F0003 /* StarwellTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0F69B6FB40824B2A905F0022 /* Build configuration list for PBXNativeTarget "StarwellTests" */;
+			buildPhases = (
+				0F69B6FB40824B2A905F0016 /* Sources */,
+				0F69B6FB40824B2A905F0017 /* Frameworks */,
+				0F69B6FB40824B2A905F0018 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0F69B6FB40824B2A905F001E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				0F69B6FB40824B2A905F0006 /* StarwellTests */,
+			);
+			name = StarwellTests;
+			packageProductDependencies = (
+				0F69B6FB40824B2A905F000E /* StarCore */,
+				0F69B6FB40824B2A905F000F /* StarAI */,
+			);
+			productName = StarwellTests;
+			productReference = 0F69B6FB40824B2A905F000B /* StarwellTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		0F69B6FB40824B2A905F0004 /* StarwellUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0F69B6FB40824B2A905F0023 /* Build configuration list for PBXNativeTarget "StarwellUITests" */;
+			buildPhases = (
+				0F69B6FB40824B2A905F0019 /* Sources */,
+				0F69B6FB40824B2A905F001A /* Frameworks */,
+				0F69B6FB40824B2A905F001B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0F69B6FB40824B2A905F001F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				0F69B6FB40824B2A905F0007 /* StarwellUITests */,
+			);
+			name = StarwellUITests;
+			packageProductDependencies = (
+			);
+			productName = StarwellUITests;
+			productReference = 0F69B6FB40824B2A905F000C /* StarwellUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0F69B6FB40824B2A905F0001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					0F69B6FB40824B2A905F0002 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = 0F69B6FB40824B2A905F0020 /* Build configuration list for PBXProject "Starwell" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 0F69B6FB40824B2A905F0008;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0F69B6FB40824B2A905F000D /* XCLocalSwiftPackageReference ".." */,
+			);
+			productRefGroup = 0F69B6FB40824B2A905F0009 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0F69B6FB40824B2A905F0002 /* Starwell */,
+				0F69B6FB40824B2A905F0003 /* StarwellTests */,
+				0F69B6FB40824B2A905F0004 /* StarwellUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0F69B6FB40824B2A905F0014 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0F69B6FB40824B2A905F0018 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0F69B6FB40824B2A905F001B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0F69B6FB40824B2A905F0015 /* Copy model */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy model";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "bash \"$SRCROOT/copy-model.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0F69B6FB40824B2A905F0012 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0F69B6FB40824B2A905F0016 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0F69B6FB40824B2A905F0019 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0F69B6FB40824B2A905F001E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0F69B6FB40824B2A905F0002 /* Starwell */;
+			targetProxy = 0F69B6FB40824B2A905F001C /* PBXContainerItemProxy */;
+		};
+		0F69B6FB40824B2A905F001F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0F69B6FB40824B2A905F0002 /* Starwell */;
+			targetProxy = 0F69B6FB40824B2A905F001D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0F69B6FB40824B2A905F0024 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		0F69B6FB40824B2A905F0025 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		0F69B6FB40824B2A905F0026 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "星格";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = game.starwell.play;
+				PRODUCT_NAME = Starwell;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		0F69B6FB40824B2A905F0027 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "星格";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = game.starwell.play;
+				PRODUCT_NAME = Starwell;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		0F69B6FB40824B2A905F0028 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = game.starwell.play.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Starwell.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Starwell";
+			};
+			name = Debug;
+		};
+		0F69B6FB40824B2A905F0029 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = game.starwell.play.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Starwell.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Starwell";
+			};
+			name = Release;
+		};
+		0F69B6FB40824B2A905F002A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = game.starwell.play.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Starwell;
+			};
+			name = Debug;
+		};
+		0F69B6FB40824B2A905F002B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = game.starwell.play.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Starwell;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0F69B6FB40824B2A905F0020 /* Build configuration list for PBXProject "Starwell" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0F69B6FB40824B2A905F0024 /* Debug */,
+				0F69B6FB40824B2A905F0025 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0F69B6FB40824B2A905F0021 /* Build configuration list for PBXNativeTarget "Starwell" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0F69B6FB40824B2A905F0026 /* Debug */,
+				0F69B6FB40824B2A905F0027 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0F69B6FB40824B2A905F0022 /* Build configuration list for PBXNativeTarget "StarwellTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0F69B6FB40824B2A905F0028 /* Debug */,
+				0F69B6FB40824B2A905F0029 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0F69B6FB40824B2A905F0023 /* Build configuration list for PBXNativeTarget "StarwellUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0F69B6FB40824B2A905F002A /* Debug */,
+				0F69B6FB40824B2A905F002B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0F69B6FB40824B2A905F000D /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0F69B6FB40824B2A905F000E /* StarCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0F69B6FB40824B2A905F000D /* XCLocalSwiftPackageReference ".." */;
+			productName = StarCore;
+		};
+		0F69B6FB40824B2A905F000F /* StarAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0F69B6FB40824B2A905F000D /* XCLocalSwiftPackageReference ".." */;
+			productName = StarAI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 0F69B6FB40824B2A905F0001 /* Project object */;
+}
