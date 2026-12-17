@@ -196,6 +196,10 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(PadSteer.resolve(dx: -20, dy: 4, previous: nil), .left)
         XCTAssertEqual(PadSteer.resolve(dx: 3, dy: 20, previous: .left), .down)
         XCTAssertEqual(PadSteer.resolve(dx: 2, dy: -30, previous: nil), .up)
+        XCTAssertEqual(PadDirection.up.command, .cw)
+        XCTAssertEqual(PadDirection.down.command, .down)
+        XCTAssertEqual(PadDirection(.cw), .up)
+        XCTAssertNil(PadDirection(.hardDrop))
     }
 
     func testReplayPlaysAcceptedEventsWithoutWritingRecords() {

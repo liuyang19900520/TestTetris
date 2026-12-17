@@ -7,7 +7,7 @@ public enum PadDirection: String, Sendable, Equatable {
         switch self {
         case .left: return .left
         case .right: return .right
-        case .up: return .hardDrop
+        case .up: return .cw
         case .down: return .down
         }
     }
@@ -16,9 +16,9 @@ public enum PadDirection: String, Sendable, Equatable {
         switch command {
         case .left: self = .left
         case .right: self = .right
-        case .hardDrop: self = .up
+        case .cw: self = .up
         case .down: self = .down
-        case .cw, .ccw, .pause, .resume: return nil
+        case .ccw, .hardDrop, .pause, .resume: return nil
         }
     }
 }

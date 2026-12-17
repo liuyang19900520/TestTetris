@@ -21,10 +21,10 @@ button:active{transform:translateY(3px);filter:brightness(.88)}.fn{top:516px;wid
 #speaker{position:absolute;bottom:49px;right:32px;transform:rotate(28deg);display:flex;gap:7px}#speaker span{width:5px;height:38px;background:#30267f;border-radius:6px;box-shadow:1px 0 #9386ed,inset 2px 2px 2px #21165d}
 #hint{position:absolute;left:26px;bottom:48px;letter-spacing:2px;font:italic bold 11px Arial;color:#d2ccff}
 </style>
-<main><header>✦ STARWELL <span>POWER</span><em></em></header><article><section><div id="grid"></div><aside>SCORE<b>00006400</b><hr>LINES<b>046</b>LEVEL<b>06</b><hr>NEXT<div id="preview"></div>CONTROL<strong id="mode">手动操作</strong></aside><footer id="msg" aria-live="polite">✦　星格　 /　按 ↑ 硬降　 ·　A / B 旋转</footer></section></article>
+<main><header>✦ STARWELL <span>POWER</span><em></em></header><article><section><div id="grid"></div><aside>SCORE<b>00006400</b><hr>LINES<b>046</b>LEVEL<b>06</b><hr>NEXT<div id="preview"></div>CONTROL<strong id="mode">手动操作</strong></aside><footer id="msg" aria-live="polite">✦　星格　 /　↑ 与 A 旋转　 ·　B 快速下降</footer></section></article>
 <button id="ai" class="fn" aria-pressed="false">▶　自动玩</button><button id="wish" class="fn">✦　心想事成</button>
-<div id="pad"><button style="left:59px;top:11px" aria-label="硬降">▲</button><button style="left:11px;top:59px" aria-label="左移">◀</button><button style="right:11px;top:59px" aria-label="右移">▶</button><button style="left:59px;bottom:11px" aria-label="软降">▼</button><div>●</div></div>
-<button class="round" id="a" aria-label="顺时针旋转">A</button><button class="round" id="b" aria-label="逆时针旋转">B</button><button id="start">START</button><div id="speaker"><span></span><span></span><span></span><span></span><span></span></div><div id="hint">星 格　/　01</div></main>
+<div id="pad"><button style="left:59px;top:11px" aria-label="旋转">▲</button><button style="left:11px;top:59px" aria-label="左移">◀</button><button style="right:11px;top:59px" aria-label="右移">▶</button><button style="left:59px;bottom:11px" aria-label="软降">▼</button><div>●</div></div>
+<button class="round" id="a" aria-label="旋转">A</button><button class="round" id="b" aria-label="快速下降">B</button><button id="start">START</button><div id="speaker"><span></span><span></span><span></span><span></span><span></span></div><div id="hint">星 格　/　01</div></main>
 <script>
 const $=s=>document.getElementById(s), colors=['','#55e2c4','#fc6887','#ffcd56','#63afff','#ba91fc','#ff9563'];
 function draw(w){

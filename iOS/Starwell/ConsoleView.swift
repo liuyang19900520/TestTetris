@@ -269,11 +269,11 @@ struct ConsoleView: View {
                 store.wish()
             }
             pad(metrics)
-            face(metrics.turnCW, title: "A", id: "turn.cw", label: "顺时针旋转", fill: Palette.a0, deep: Palette.a1) {
+            face(metrics.turnCW, title: "A", id: "turn.cw", label: "旋转", fill: Palette.a0, deep: Palette.a1) {
                 store.press(.cw)
             }
-            face(metrics.turnCCW, title: "B", id: "turn.ccw", label: "逆时针旋转", fill: Palette.b0, deep: Palette.b1) {
-                store.press(.ccw)
+            face(metrics.turnCCW, title: "B", id: "turn.ccw", label: "快速下降", fill: Palette.b0, deep: Palette.b1) {
+                store.press(.hardDrop)
             }
             start(metrics.start)
         }
@@ -308,7 +308,8 @@ struct ConsoleView: View {
         case .left: return "向左"
         case .right: return "向右"
         case .down: return "向下"
-        case .hardDrop: return "硬降"
+        case .cw: return "旋转"
+        case .hardDrop: return "快速下降"
         default: return command.rawValue
         }
     }
@@ -326,7 +327,7 @@ struct ConsoleView: View {
 
     private func pad(_ metrics: ConsoleMetrics) -> some View {
             let buttons: [(Box, String, String, Command)] = [
-            (metrics.padDrop, "▲", "pad.drop", .hardDrop),
+            (metrics.padDrop, "▲", "pad.drop", .cw),
             (metrics.padLeft, "◀", "pad.left", .left),
             (metrics.padRight, "▶", "pad.right", .right),
             (metrics.padSoft, "▼", "pad.soft", .down),

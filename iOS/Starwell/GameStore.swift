@@ -111,7 +111,7 @@ final class GameStore {
             persist(immediate: false)
         }
         if !game.alive { finish() }
-        else if game.phase == .playing { message = command == .hardDrop ? "硬降" : "手动操作" }
+        else if game.phase == .playing { message = command == .hardDrop ? "快速下降" : "手动操作" }
     }
 
     func beginRepeat(_ command: Command) {
