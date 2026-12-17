@@ -1,0 +1,42 @@
+name: iOS CI
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 ci/check.py
+      - run: bash -n ci/ios.sh && bash -n ci/distribute.sh
+  simulator:
+    needs: contracts
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Xcode preflight, Swift package and simulator
+        run: bash ci/ios.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: simulator-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/*.xcresult
+            artifacts/summary.json
+            artifacts/smoke/summary.json
+            artifacts/Starwell-Simulator.zip
+          if-no-files-found: ignore
+          retention-days: 7

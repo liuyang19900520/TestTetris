@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>STARWELL · 掌机外观样稿</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}body{margin:0;background:#171a31;display:grid;place-items:center;min-height:100dvh;font:bold 14px -apple-system,"PingFang SC",sans-serif;color:white}
+main{width:390px;height:844px;position:relative;background:linear-gradient(125deg,#9286ff 0,#6856da 43%,#5742be 80%,#4032aa);overflow:hidden;box-shadow:inset 3px 0 6px #ffffff55,inset -3px 0 7px #21157080}
+header{position:absolute;top:36px;left:24px;right:24px;display:flex;align-items:center;letter-spacing:2px;font:bold italic 16px Arial;text-shadow:0 2px 1px #372595}header span{font: bold 9px monospace;letter-spacing:1px;margin-left:auto}em{background:#80ffcc;box-shadow:0 0 7px #63ffc2,0 0 0 2px #382c84;border-radius:100%;width:7px;height:7px;margin-left:7px}
+article{position:absolute;top:66px;left:13px;width:364px;height:429px;border-radius:21px 21px 35px 21px;background:linear-gradient(145deg,#333558,#17182b);box-shadow:0 -3px 2px #3a2b86,0 3px 2px #b5afff,inset 0 0 0 4px #141632;padding:14px}
+section{height:399px;border-radius:9px 9px 21px 9px;background:#11182d;box-shadow:inset 0 0 9px #050718,0 1px #484967;display:flex;gap:11px;padding:9px;color:#ecfbff;position:relative}
+#grid{display:grid;grid-template-columns:repeat(9,22px);grid-template-rows:repeat(16,22px);width:198px;height:352px;box-shadow:0 0 0 2px #515880;border-radius:2px;overflow:hidden}
+i{background:#202a45;box-shadow:inset 0 0 0 .6px #171e37}i.on{border:1px solid #101935;background:var(--c);box-shadow:inset 0 3px #ffffff70,inset 3px 0 #ffffff2b,inset -3px -4px #0e163342;border-radius:3px}i.ghost{border:2px dotted #88ffe1}
+aside{width:108px;padding:1px 0;color:#b9c7e5;letter-spacing:1px;font:600 11px monospace}
+aside b{display:block;letter-spacing:0;font:bold 23px/1.5 Menlo,monospace;color:#fff}aside b:first-of-type{color:#ffdf77;font-size:21px}#preview{border:1px solid #445175;border-radius:7px;background:#202a45;margin:7px 0 15px;display:grid;place-content:center;grid-template-columns:22px 22px 22px;grid-template-rows:22px 22px;height:77px}
+aside hr{border:0;border-top:1px dashed #4e5d7f;margin:11px 0}strong{display:block;color:#7effda;font-size:15px;margin-top:7px;letter-spacing:0}
+footer{position:absolute;bottom:7px;left:11px;color:#b5c4eb;font:600 12px monospace}
+button{font:700 15px -apple-system,sans-serif;color:inherit;position:absolute;border:0;touch-action:manipulation;cursor:pointer;transition:transform 70ms}
+button:active{transform:translateY(3px);filter:brightness(.88)}.fn{top:516px;width:156px;height:44px;border-radius:30px;background:linear-gradient(#43486d,#272948);box-shadow:0 5px #151731,0 7px 1px #aba0ff,0 0 0 4px #453595,inset 0 2px 2px #ffffff66;letter-spacing:1px}#ai{left:26px}#wish{right:26px;color:#fff2bc;background:linear-gradient(#8543ad,#5e248d);box-shadow:0 5px #321556,0 7px 1px #aba0ff,0 0 0 4px #453595,inset 0 2px 2px #ffffff66}
+#ai[aria-pressed=true]{color:#87ffda}#ai[aria-pressed=true]:before{content:'● ';color:#69ffe2}#pad{position:absolute;top:597px;left:15px;width:166px;height:166px;background:linear-gradient(140deg,#4432a5,#7863df);border-radius:100%;box-shadow:inset 1px 3px 4px #28187d80,0 2px #9787fe}
+#pad button,#pad div{width:48px;height:48px;background:#292a45;color:#999bba;font:16px Arial;border-radius:5px;box-shadow:inset 1px 2px 2px #5e6085,0 5px #14132e}#pad div{position:absolute;top:59px;left:59px;box-shadow:none;border-radius:0;display:grid;place-items:center;color:#1a1933;font-size:31px}
+.round{border-radius:100%;width:66px;height:66px;font:italic 900 29px Arial;box-shadow:inset 2px 3px 3px #ffffff95,0 6px var(--d),0 10px 2px #281968,0 3px 0 7px #453597,0 6px 0 7px #998cff}
+#a{left:298px;top:615px;background:linear-gradient(125deg,#ff846b,#ed315c);--d:#9e2142;text-shadow:0 2px #b13245}#b{top:662px;left:216px;background:linear-gradient(125deg,#ffe48a,#ffad35);--d:#ad581f;color:#804220}
+#start{left:143px;top:759px;width:104px;height:44px;background:transparent;letter-spacing:2px;font:bold 11px Arial}#start:before{content:"";display:block;margin:0 auto 7px;width:70px;height:16px;background:#302e55;border-radius:20px;box-shadow:inset 1px 2px #656789,0 4px #171938,0 6px #9084ef}
+#speaker{position:absolute;bottom:49px;right:32px;transform:rotate(28deg);display:flex;gap:7px}#speaker span{width:5px;height:38px;background:#30267f;border-radius:6px;box-shadow:1px 0 #9386ed,inset 2px 2px 2px #21165d}
+#hint{position:absolute;left:26px;bottom:48px;letter-spacing:2px;font:italic bold 11px Arial;color:#d2ccff}
+</style>
+<main><header>✦ STARWELL <span>POWER</span><em></em></header><article><section><div id="grid"></div><aside>SCORE<b>00006400</b><hr>LINES<b>046</b>LEVEL<b>06</b><hr>NEXT<div id="preview"></div>CONTROL<strong id="mode">手动操作</strong></aside><footer id="msg" aria-live="polite">✦　星格　 /　按 ↑ 硬降　 ·　A / B 旋转</footer></section></article>
+<button id="ai" class="fn" aria-pressed="false">▶　自动玩</button><button id="wish" class="fn">✦　心想事成</button>
+<div id="pad"><button style="left:59px;top:11px" aria-label="硬降">▲</button><button style="left:11px;top:59px" aria-label="左移">◀</button><button style="right:11px;top:59px" aria-label="右移">▶</button><button style="left:59px;bottom:11px" aria-label="软降">▼</button><div>●</div></div>
+<button class="round" id="a" aria-label="顺时针旋转">A</button><button class="round" id="b" aria-label="逆时针旋转">B</button><button id="start">START</button><div id="speaker"><span></span><span></span><span></span><span></span><span></span></div><div id="hint">星 格　/　01</div></main>
+<script>
+const $=s=>document.getElementById(s), colors=['','#55e2c4','#fc6887','#ffcd56','#63afff','#ba91fc','#ff9563'];
+function draw(w){
+const board=['000000000','000000000','000000000','000000000','000000000','000000000','000000000','000000000','000000000','000000000','500000004','550000044','533000644','333000665','412000255','411000225'];
+for(let y=0;y<16;y++)for(let x=0;x<9;x++){
+let c=+board[y][x],active=y===2&&x>=3&&x<=5||(!w&&x===4&&y===3);
+if(active)c=1;
+let ghost=(w?y===15:y===14)&&x>=3&&x<=5||(!w&&x===4&&y===15);
+$('grid').insertAdjacentHTML('beforeend','<i class="'+(c?'on':ghost?'ghost':'')+'" style="--c:'+colors[c]+'"></i>')}
+}
+draw(false);$('preview').innerHTML=[1,0,1,1,1,1].map(k=>'<i class="'+(k?'on':'')+'" style="--c:#ffcd56"></i>').join('');
+let auto=false,paused=false,used=false;
+for(let el of document.querySelectorAll('button'))el.onclick=()=>{
+let msg=el.ariaLabel||el.getAttribute("aria-label");
+if(el.id==='start'){paused=!paused;msg=paused?'已暂停 · 再按 START 继续':'继续游戏'}
+else if(paused)return;
+else if(el.id==='ai'){auto=!auto;msg=auto?'本地模型接管 · 再按交还控制':'已切回手动'}
+else if(el.id==='wish'){msg=used?'下一块可用':'换成短桥 · 可消 1 行';used=true;$('grid').innerHTML='';draw(true);el.textContent='✧　下一块可用'}
+else auto=false;
+$('mode').textContent=paused?'已暂停':auto?'AI 自动':'手动操作';$('ai').setAttribute('aria-pressed',String(auto));$('msg').textContent='✦　'+msg+'　·　外观样稿'};
+function fit(){document.querySelector('main').style.transform='scale('+Math.min(1,innerWidth/390,innerHeight/844)+')';document.body.style.height=innerHeight+'px';document.body.style.overflow='hidden';document.querySelector('main').style.position='absolute';document.querySelector('main').style.left=(innerWidth-390)/2+'px';document.querySelector('main').style.top=(innerHeight-844)/2+'px'}fit();window.onresize=fit;
+</script></html>

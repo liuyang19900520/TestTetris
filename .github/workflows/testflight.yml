@@ -1,0 +1,47 @@
+name: TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Check build or sign and upload the current main commit
+        required: true
+        type: choice
+        options: [verify, upload]
+        default: verify
+permissions:
+  contents: read
+concurrency:
+  group: starwell-testflight
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: test "$GITHUB_REF" = refs/heads/main
+      - run: python3 ci/check.py --release
+      - run: bash ci/ios.sh --require-app
+  upload:
+    if: inputs.action == 'upload' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: macos-26
+    timeout-minutes: 35
+    environment: testflight
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Archive and send to App Store Connect
+        run: bash ci/distribute.sh
+        env:
+          TEAM_ID: ${{ vars.TEAM_ID }}
+          BUNDLE_ID: ${{ vars.BUNDLE_ID }}
+          CERT_P12_B64: ${{ secrets.CERT_P12_B64 }}
+          CERT_PASSWORD: ${{ secrets.CERT_PASSWORD }}
+          PROFILE_B64: ${{ secrets.PROFILE_B64 }}
+          ASC_KEY_B64: ${{ secrets.ASC_KEY_B64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
