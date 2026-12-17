@@ -169,8 +169,8 @@ enum Evaluator {
                 for _ in 0..<9 { text.append(rng.next() % 3 == 0 ? "#" : ".") }
                 if text.contains("#") { rows[String(y)] = text }
             }
-            let piece = Int(rng.next() % 8)
-            let preview = Int(rng.next() % 8)
+            let piece = Int(rng.next() % UInt64(Catalog.shared.pieces.count))
+            let preview = Int(rng.next() % UInt64(Catalog.shared.pieces.count))
             let board = board(from: rows)
             if Kinematics.canSpawn(piece: piece, board: board) {
                 cases.append((rows, piece, preview))
@@ -261,7 +261,7 @@ func oracleAudit(net: ValueNet) -> OracleResult {
             for x in 0..<9 where rng.next() % 4 == 0 { board.fill(x, y) }
         }
         for y in 0..<16 where board.rows[y] == Spec.fullRow { board.rows[y] = 0 }
-        let preview = Int(rng.next() % 8)
+        let preview = Int(rng.next() % UInt64(Catalog.shared.pieces.count))
         let engine = Search.wish(board: board, preview: preview)
         guard var chosen = Decide.wish(engine, score: net.score) else { continue }
         chosen.q = net.score(chosen)
@@ -279,7 +279,7 @@ private func oracleRank(_ placement: Placement) -> (Int, Int, Int, Int, Int, Int
 enum OracleSearch {
     static func best(board: Board, preview: Int, score: (Placement) -> Float) -> Placement? {
         var options: [Placement] = []
-        for piece in 0..<8 {
+        for piece in 0..<Catalog.shared.pieces.count {
             let start = spawn(piece)
             if !legal(start, board) { continue }
             var queue = [start]
@@ -491,7 +491,7 @@ private func board(from rows: [String: String]) -> Board {
 private func deviceLine() -> String {
     let info = ProcessInfo.processInfo
     let version = info.operatingSystemVersion
-    return "\(info.hostName) macOS \(version.majorVersion).\(version.minorVersion).\(version.patchVersion)"
+    return "macOS \(version.majorVersion).\(version.minorVersion).\(version.patchVersion) 开发机 Release 命令行，不是 iPhone"
 }
 
 extension JSONEncoder {

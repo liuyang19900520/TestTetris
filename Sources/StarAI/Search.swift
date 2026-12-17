@@ -203,7 +203,7 @@ public enum Features {
         values[19] = Float(stats.bumpiness) / 128
         values[20] = Float(stats.filled) / 144
         values[21] = Float(stats.almost) / 16
-        if (0..<8).contains(preview) { values[22 + preview] = 1 }
+        if (0..<Catalog.shared.pieces.count).contains(preview) { values[22 + preview] = 1 }
         return values
     }
 }

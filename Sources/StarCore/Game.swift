@@ -513,7 +513,8 @@ public struct SavedGame: Sendable, Codable, Equatable {
         }
         guard saved.game.board.rows.count == Spec.height else { throw SaveError.corrupt }
         guard saved.game.colors.count == Spec.width * Spec.height else { throw SaveError.corrupt }
-        guard (0..<8).contains(saved.game.shape), (0..<8).contains(saved.game.preview) else { throw SaveError.corrupt }
+        let pieceCount = Catalog.shared.pieces.count
+        guard (0..<pieceCount).contains(saved.game.shape), (0..<pieceCount).contains(saved.game.preview) else { throw SaveError.corrupt }
         return saved
     }
 }

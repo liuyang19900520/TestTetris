@@ -2,201 +2,81 @@
   "rng": [
     {
       "seed": 0,
-      "draws": [
-        "X",
-        "O",
-        "D",
-        "X",
-        "D",
-        "L3",
-        "I3",
-        "U",
-        "I3",
-        "X",
-        "O",
-        "U"
-      ]
+      "draws": ["J", "I", "I", "T", "O", "Z", "O", "J", "Z", "L", "L", "S"]
     },
     {
       "seed": 1,
-      "draws": [
-        "T",
-        "P",
-        "X",
-        "O",
-        "O",
-        "U",
-        "X",
-        "T",
-        "L3",
-        "U",
-        "O",
-        "T"
-      ]
+      "draws": ["L", "S", "J", "J", "Z", "L", "T", "Z", "J", "L", "J", "L"]
     },
     {
       "seed": 42,
-      "draws": [
-        "P",
-        "I3",
-        "L3",
-        "L3",
-        "D",
-        "U",
-        "I3",
-        "U",
-        "L3",
-        "T",
-        "I3",
-        "O"
-      ]
+      "draws": ["S", "O", "T", "T", "I", "Z", "O", "Z", "T", "L", "O", "J"]
     }
   ],
   "tests": [
     {
       "id": "single",
-      "rows": {
-        "15": "###..####"
-      },
-      "piece": "D",
-      "preview": "X",
-      "commands": [
-        "hardDrop"
-      ],
-      "expect": {
-        "lines": 1,
-        "points": 100,
-        "occupied": 0,
-        "nextActive": "X"
-      }
+      "rows": { "15": "##....###" },
+      "piece": "I",
+      "preview": "T",
+      "commands": ["hardDrop"],
+      "expect": { "lines": 1, "points": 100, "occupied": 0, "nextActive": "T" }
     },
     {
       "id": "double",
-      "rows": {
-        "14": "###..####",
-        "15": "###..####"
-      },
+      "rows": { "14": "###..####", "15": "###..####" },
       "piece": "O",
-      "preview": "D",
-      "commands": [
-        "hardDrop"
-      ],
-      "expect": {
-        "lines": 2,
-        "points": 300,
-        "occupied": 0,
-        "nextActive": "D"
-      }
+      "preview": "I",
+      "commands": ["hardDrop"],
+      "expect": { "lines": 2, "points": 300, "occupied": 0, "nextActive": "I" }
     },
     {
       "id": "compress",
-      "rows": {
-        "13": "#........",
-        "14": "###..####",
-        "15": "###..####"
-      },
+      "rows": { "13": "#........", "14": "###..####", "15": "###..####" },
       "piece": "O",
-      "preview": "D",
-      "commands": [
-        "hardDrop"
-      ],
-      "expect": {
-        "lines": 2,
-        "points": 300,
-        "occupied": 1,
-        "bottom": "#........"
-      }
+      "preview": "I",
+      "commands": ["hardDrop"],
+      "expect": { "lines": 2, "points": 300, "occupied": 1, "bottom": "#........" }
     },
     {
       "id": "wish",
-      "rows": {
-        "15": "###...###"
-      },
+      "rows": { "15": "##....###" },
       "piece": "O",
-      "preview": "D",
-      "commands": [
-        "wish",
-        "wish"
-      ],
-      "expect": {
-        "active": "I3",
-        "preview": "D",
-        "used": 1,
-        "lines": 0,
-        "points": 0,
-        "rngDelta": 0
-      }
+      "preview": "T",
+      "commands": ["wish", "wish"],
+      "expect": { "active": "I", "preview": "T", "used": 1, "lines": 0, "points": 0, "rngDelta": 0 }
     },
     {
       "id": "blocked",
-      "rows": {
-        "0": "....#...."
-      },
-      "piece": "I3",
-      "preview": "D",
+      "rows": { "0": "....#...." },
+      "piece": "I",
+      "preview": "O",
       "commands": [],
-      "expect": {
-        "gameOver": true,
-        "points": 0
-      }
+      "expect": { "gameOver": true, "points": 0 }
     },
     {
       "id": "wall",
       "rows": {},
-      "piece": "D",
+      "piece": "I",
       "preview": "T",
-      "commands": [
-        "left",
-        "left",
-        "left",
-        "left",
-        "left",
-        "cw",
-        "hardDrop"
-      ],
-      "expect": {
-        "lines": 0,
-        "points": 0,
-        "occupied": 2,
-        "bottom": "#........"
-      }
+      "commands": ["left", "left", "cw", "hardDrop"],
+      "expect": { "lines": 0, "points": 0, "occupied": 4, "bottom": "#........" }
     },
     {
       "id": "wishOnly",
-      "rows": {
-        "14": "###..####",
-        "15": "###..####"
-      },
-      "piece": "D",
-      "preview": "I3",
-      "commands": [
-        "wish"
-      ],
-      "expect": {
-        "active": "O",
-        "suggestLines": 2,
-        "used": 1,
-        "rngDelta": 0
-      }
+      "rows": { "14": "###..####", "15": "###..####" },
+      "piece": "I",
+      "preview": "T",
+      "commands": ["wish"],
+      "expect": { "active": "O", "suggestLines": 2, "used": 1, "rngDelta": 0 }
     },
     {
       "id": "wishSame",
-      "rows": {
-        "14": "###..####",
-        "15": "###..####"
-      },
+      "rows": { "14": "###..####", "15": "###..####" },
       "piece": "O",
-      "preview": "I3",
-      "commands": [
-        "wish",
-        "wish"
-      ],
-      "expect": {
-        "active": "O",
-        "suggestLines": 2,
-        "used": 1,
-        "rngDelta": 0
-      }
+      "preview": "T",
+      "commands": ["wish", "wish"],
+      "expect": { "active": "O", "suggestLines": 2, "used": 1, "rngDelta": 0 }
     }
   ]
 }

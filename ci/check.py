@@ -8,7 +8,9 @@ def digest(p): return hashlib.sha256((root/p).read_bytes()).hexdigest()
 rules = read("contracts/rules-v1.json")
 cases = read("contracts/cases-v1.json")
 shapes = {s["id"]: {(x,y) for y,row in enumerate(s["rows"]) for x,c in enumerate(row) if c=="#"} for s in rules["shapes"]}
-assert len(shapes)==8 and (rules["width"],rules["height"])==(9,16)
+assert [s["id"] for s in rules["shapes"]]==["I","O","T","J","L","S","Z"]
+assert all(sum(c=="#" for row in s["rows"] for c in row)==4 for s in rules["shapes"])
+assert (rules["width"],rules["height"],rules["features"])==(9,16,29)
 for p in [root/"README.md",*(root/"docs").glob("*.md")]:
     for url in re.findall(r"\]\(([^)]+)\)",p.read_text()):
         if not url.startswith(("http:", "https:", "#")):
@@ -17,10 +19,14 @@ for v in cases["rng"]:
     m=(1<<64)-1
     s=v["seed"]
     for expected in v["draws"]:
-        s=(s+0x9e3779b97f4a7c15)&m
-        z=((s^(s>>30))*0xbf58476d1ce4e5b9)&m
-        z=((z^(z>>27))*0x94d049bb133111eb)&m
-        assert list(shapes)[(z^(z>>31))>>61]==expected
+        while True:
+            s=(s+0x9e3779b97f4a7c15)&m
+            z=((s^(s>>30))*0xbf58476d1ce4e5b9)&m
+            z=((z^(z>>27))*0x94d049bb133111eb)&m
+            bucket=(z^(z>>31))>>61
+            if bucket < len(shapes):
+                assert list(shapes)[bucket]==expected
+                break
 def shift(a,dx,dy): return frozenset((x+dx,y+dy) for x,y in a)
 def spawn(i): return shift(shapes[i],(8-max(x for x,y in shapes[i]))//2,0)
 def legal(a,b): return not (a&b) and all(0<=x<9 and 0<=y<16 for x,y in a)
@@ -81,15 +87,16 @@ if "--release" in sys.argv or (manifest.is_file() and read("Models/manifest.json
     e=read("reports/evaluation.json")
     h=digest("Models/value-v1.json")
     check(m["sha256"]==e["sha256"]==h and m["eligible"] is True,"hash or eligibility")
-    check(w["schema"]==w["featureVersion"]==1 and w["architecture"]==[30,32,1] and w["rulesSHA256"]==digest("contracts/rules-v1.json"),"dimensions/rules")
+    feat, hidden = rules["features"], rules["hidden"]
+    check(w["schema"]==w["featureVersion"]==1 and w["architecture"]==[feat, hidden, 1] and w["rulesSHA256"]==digest("contracts/rules-v1.json"),"dimensions/rules")
     check(w["trainingSteps"]>=300000 and w["updates"]>0 and len(w["sourceCommit"])==40 and w["modelID"],"training metadata")
-    for k,size in [("w1",960),("b1",32),("w2",32),("b2",1)]:
+    for k,size in [("w1", feat * hidden),("b1", hidden),("w2", hidden),("b2", 1)]:
         check(len(w[k])==size and all(math.isfinite(x) for x in w[k]),k)
     av={}
     for policy in ["random","heuristic","network"]:
         runs=e["runs"][policy]
         check(len(runs)==100 and sorted(r["seed"] for r in runs)==list(range(2000000,2000100)),policy+" seeds")
-        check(all(r["illegal"]==r["fallbacks"]==0 and 0<=r["lines"]<=3*r["pieces"] and 1<=r["pieces"]<=1000 for r in runs),policy+" run")
+        check(all(r["illegal"]==r["fallbacks"]==0 and 0<=r["lines"]<=4*r["pieces"] and 1<=r["pieces"]<=1000 for r in runs),policy+" run")
         av[policy]=sum(r["lines"] for r in runs)/100
     check(av["network"]>=max(1,1.5*av["random"],.8*av["heuristic"]),"quality floor")
     check(e["wish"]["verified"]>=100 and e["wish"]["mismatches"]==0,"wish oracle")

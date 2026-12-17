@@ -15,7 +15,7 @@ final class AITests: XCTestCase {
         XCTAssertEqual(coded[19], 1 / 128, accuracy: 1e-6)
         XCTAssertEqual(coded[20], 1 / 144, accuracy: 1e-6)
         XCTAssertEqual(coded[23], 1)
-        for index in 0..<30 where ![0, 18, 19, 20, 23].contains(index) {
+        for index in 0..<Spec.features where ![0, 18, 19, 20, 23].contains(index) {
             XCTAssertEqual(coded[index], 0, "index \(index)")
         }
     }
@@ -104,7 +104,7 @@ final class AITests: XCTestCase {
     }
 
     func testWishSecondTapAndRollback() {
-        var game = Game.fixture(piece: "D", preview: "I3", rows: ["14": "###..####", "15": "###..####"])
+        var game = Game.fixture(piece: "I", preview: "T", rows: ["14": "###..####", "15": "###..####"])
         let first = Decide.wish(Search.wish(board: game.board, preview: game.preview), score: { $0.reward })
         XCTAssertEqual(Catalog.shared.pieces[first!.shape].id, "O")
         XCTAssertTrue(game.replaceActive(shape: first!.shape))
@@ -113,7 +113,7 @@ final class AITests: XCTestCase {
         let blocked = game.replaceActive(shape: 0)
         XCTAssertFalse(blocked)
         XCTAssertEqual(game.wishes, 1)
-        var crowded = Game.fixture(piece: "D", preview: "O", rows: [:])
+        var crowded = Game.fixture(piece: "I", preview: "O", rows: [:])
         for x in 0..<9 { crowded.board.fill(x, 0) }
         crowded.board.rows[0] = 0
         // Original spawn remains legal; a fully blocked top row ends the active piece instead.

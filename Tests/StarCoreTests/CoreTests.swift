@@ -6,12 +6,13 @@ final class CoreTests: XCTestCase {
         let bundled = try Data(contentsOf: Bundle.module.url(forResource: "rules-v1", withExtension: "json")!)
         let source = try Data(contentsOf: repoRoot().appendingPathComponent("contracts/rules-v1.json"))
         XCTAssertEqual(bundled, source)
-        XCTAssertEqual(Catalog.shared.pieces.map(\.id), ["D", "I3", "L3", "O", "T", "P", "U", "X"])
-        XCTAssertEqual(Catalog.shared.pieces.map(\.name), ["双星", "短桥", "弯月", "方窗", "船锚", "阶台", "凹谷", "星核"])
+        XCTAssertEqual(Catalog.shared.pieces.map(\.id), ["I", "O", "T", "J", "L", "S", "Z"])
+        XCTAssertEqual(Catalog.shared.pieces.map(\.name), ["长条", "方块", "丁字", "左钩", "右钩", "右阶", "左阶"])
+        XCTAssertTrue(Catalog.shared.pieces.allSatisfy { $0.cellCount == 4 })
     }
 
     func testRotationsCloseAndRestore() {
-        for piece in 0..<8 {
+        for piece in Catalog.shared.pieces.indices {
             var orientation = 0
             var x = Kinematics.spawnX(piece: piece)
             var y = 3
@@ -39,18 +40,18 @@ final class CoreTests: XCTestCase {
     }
 
     func testLineClearOrderAndScore() {
-        var game = Game.fixture(piece: "O", preview: "D", rows: ["13": "#........", "14": "###..####", "15": "###..####"])
+        var game = Game.fixture(piece: "O", preview: "I", rows: ["13": "#........", "14": "###..####", "15": "###..####"])
         let effect = game.apply(.hardDrop)
         XCTAssertEqual(effect.lines, 2)
         XCTAssertEqual(game.score, 300)
         XCTAssertEqual(game.occupied, 1)
         XCTAssertEqual(game.board.rowText(15), "#........")
-        XCTAssertEqual(game.shapeID, "D")
+        XCTAssertEqual(game.shapeID, "I")
         XCTAssertNil(game.invariantError())
     }
 
     func testSpawnFailureKeepsScore() {
-        var game = Game.fixture(piece: "I3", preview: "D", rows: ["0": "....#...."])
+        var game = Game.fixture(piece: "I", preview: "O", rows: ["0": "....#...."])
         XCTAssertFalse(game.alive)
         XCTAssertEqual(game.phase, .ended)
         XCTAssertEqual(game.score, 0)

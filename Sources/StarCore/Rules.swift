@@ -5,7 +5,7 @@ public enum Spec {
     public static let width = 9
     public static let height = 16
     public static let gamma: Float = 0.97
-    public static let features = 30
+    public static let features = 29
     public static let hidden = 32
     public static let fullRow: UInt16 = 0x1FF
     public static let schema = 1
@@ -54,7 +54,7 @@ public struct Catalog: Sendable {
     public static func load(_ data: Data) throws -> Catalog {
         let file = try JSONDecoder().decode(RulesFile.self, from: data)
         precondition(file.width == Spec.width && file.height == Spec.height)
-        precondition(file.shapes.count == 8)
+        precondition(file.shapes.count == 7)
         precondition(file.features == Spec.features && file.hidden == Spec.hidden)
         let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
         let pieces = file.shapes.enumerated().map { index, shape in
@@ -128,8 +128,13 @@ public struct SplitMix64: Sendable, Equatable, Codable {
         return z ^ (z >> 31)
     }
 
+    /// Highest 3 bits are uniform on 0...7. Values at or above the piece count are discarded, so seven classic pieces stay uniform.
     public mutating func nextShape() -> Int {
-        Int(next() >> 61)
+        let count = Catalog.shared.pieces.count
+        while true {
+            let bucket = Int(next() >> 61)
+            if bucket < count { return bucket }
+        }
     }
 
     /// Uniform in [0, 1).
