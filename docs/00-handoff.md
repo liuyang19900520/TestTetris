@@ -88,7 +88,7 @@
 
 ## CI 的实际状态
 
-`ios.yml` 会在本分支的每次 push 上运行。2026-12-17 的运行 `50001767215` 失败：`testPlanRaceUsesBackupWithoutWaitingOutThePrimary` 在 GitHub 的 macOS 上用了 0.380 秒，断言要求小于 0.200 秒。同一测试在开发机上通过。这是超时边界，不是规则错误。修的时候放宽或改计时方式，不要删测试。
+`ios.yml` 会在每次 push 上运行。此前 GitHub 的 macOS 上，`testPlanRaceUsesBackupWithoutWaitingOutThePrimary` 会到约 0.38 秒，断言要求小于 0.200 秒。原因是阻塞搜索占住协作线程池，超时计时排不上。现在计算和计时都在独立队列上。不要删这个测试，也不要为了通过而放宽这条断言。
 
 `testflight.yml` 在本仓库 push 到 `main` 或 `feature/starwell-ios`、并且 `ios.yml` 成功之后上传。fork 的 pull request 不会上传。签名密钥在 GitHub 的 `testflight` 环境里，不在仓库里。`ci/distribute.sh` 只给 App 目标写描述文件。已经在 TestFlight 里的 1.0 (1) 和 1.0 (2) 是更早的构建，没有这次的持续学习。
 

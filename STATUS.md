@@ -1,6 +1,6 @@
 # 状态
 
-分支 `feature/starwell-ios`，规则版本 2。下落块是七种经典四格块：I 长条、O 方块、T 丁字、J 左钩、L 右钩、S 右阶、Z 左阶。
+分支 `feature/testflight-auto`，规则版本 2。下落块是七种经典四格块：I 长条、O 方块、T 丁字、J 左钩、L 右钩、S 右阶、Z 左阶。
 
 一句话：可以启动，自动可玩。自动玩默认继续真实 TD 学习，内置模型仍是只读回退。本机短跑还没有证明超过内置模型。真机耗时未测。
 
@@ -14,8 +14,8 @@
 
 ## 已通过
 
-- 契约检查、`swift test` 41 项。其中 Core 13、AI 10、Train 4、Learning 14。
-- 模拟器单元测试与界面测试。准备、手动、许愿、自动、暂停后继续自动、重开、成长中心、从零培养和同题对战都通过。`bash ci/ios.sh --require-app` 退出码 0，iPhone 17 Pro 模拟器 iOS 26.5 上 13 项通过。
+- 契约检查、`swift test` 41 项。其中 Core 13、AI 10、Train 4、Learning 14。规划超时测试连续 8 次都在约 0.11 秒内通过。
+- 模拟器单元测试与界面测试。准备、手动、许愿、自动、暂停后继续自动、重开、成长中心、从零培养和同题对战都通过。`bash ci/ios.sh --require-app` 退出码 0。iPhone 17 Pro 模拟器 iOS 26.5 上单元测试 8 项、界面测试 7 项通过。
 - Release 模拟器构建成功。`StarTrain smoke --steps 2048` 发生 32 次更新。
 - 自动玩样本、权重改变预测、权重改变合法落点、关闭学习后权重不变、保存续训一致、退步不替换最佳、通过标准考试后下一局出战、同种子一致、愿望回放考试不进批次，都有自动测试。
 - 商店图标已去掉透明通道。App Store 名称「星格」已被占用，记录名是「星格 Starwell」，套装 ID `game.starwell.play`。构建 1.0 (1) 曾装到账户持有人的 iPhone 16（iOS 27.2.1）。构建 1.0 (2) 于 2026-12-17 上传后仍在处理。这次没有再上传 TestFlight。
@@ -32,7 +32,7 @@
 ```sh
 python3 ci/check.py --release
 swift test
-swift run -c release StarTrain learn-smoke --steps 2048 --output artifacts/learn-smoke
+bash ci/ios.sh --require-app
 ```
 
-推送到 `main` 或 `feature/starwell-ios` 且 iOS CI 成功后，会自动签名上传 TestFlight。真机耗时仍待测。持续学习这一版正在另行上传，处理完成前 TestFlight 里还是旧构建。
+先等这次推送的 iOS CI。通过后合并到 `main`，由 TestFlight 工作流签名上传。真机耗时仍待测。处理完成前，手机上的 TestFlight 仍是旧构建。

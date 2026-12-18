@@ -37,15 +37,20 @@ public enum PlanRace {
     private static func finish<T: Sendable>(_ work: @escaping @Sendable () -> T?, limit: Duration) async -> Step<T> {
         await withCheckedContinuation { continuation in
             let once = Once()
-            Task.detached(priority: .userInitiated) {
+            // Blocking search must not occupy the cooperative pool, or the timeout cannot fire.
+            DispatchQueue.global(qos: .userInitiated).async {
                 let value = work()
                 if once.claim() { continuation.resume(returning: .value(value)) }
             }
-            Task.detached(priority: .userInitiated) {
-                try? await Task.sleep(for: limit)
+            DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + seconds(limit)) {
                 if once.claim() { continuation.resume(returning: .timeout) }
             }
         }
+    }
+
+    private static func seconds(_ limit: Duration) -> TimeInterval {
+        let parts = limit.components
+        return TimeInterval(parts.seconds) + TimeInterval(parts.attoseconds) / 1e18
     }
 }
 
