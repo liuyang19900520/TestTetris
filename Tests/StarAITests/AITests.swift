@@ -175,7 +175,9 @@ final class AITests: XCTestCase {
         )
         XCTAssertNil(none.value)
         XCTAssertTrue(none.gaveUp)
-        XCTAssertLessThan(stalled.duration(to: .now), .milliseconds(200))
+        // Both abandoned searches sleep 300 ms. Returning before that proves the caller did not wait them out.
+        // GitHub's macOS runner measured 203 ms after the timeout itself was no longer blocked.
+        XCTAssertLessThan(stalled.duration(to: .now), .milliseconds(250))
     }
 
     func testTwentySeedsMatchWhenPlaybackSpeedChanges() {
