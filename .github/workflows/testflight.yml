@@ -1,38 +1,47 @@
 name: TestFlight
 on:
+  workflow_run:
+    workflows: ["iOS CI"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       action:
-        description: Check build or sign and upload the current main commit
+        description: Check build or sign and upload the selected commit
         required: true
         type: choice
         options: [verify, upload]
-        default: verify
+        default: upload
 permissions:
   contents: read
 concurrency:
-  group: starwell-testflight
+  group: starwell-testflight-${{ github.event.workflow_run.head_sha || github.sha }}
   cancel-in-progress: false
 jobs:
   verify:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'verify'
     runs-on: macos-26
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: test "$GITHUB_REF" = refs/heads/main
       - run: python3 ci/check.py --release
       - run: bash ci/ios.sh --require-app
   upload:
-    if: inputs.action == 'upload' && github.ref == 'refs/heads/main'
-    needs: verify
+    if: >
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'feature/starwell-ios')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.action == 'upload')
     runs-on: macos-26
     timeout-minutes: 35
     environment: testflight
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - name: Archive and send to App Store Connect
         run: bash ci/distribute.sh

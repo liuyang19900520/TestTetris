@@ -35,4 +35,4 @@ swift test
 swift run -c release StarTrain learn-smoke --steps 2048 --output artifacts/learn-smoke
 ```
 
-真机验收仍是：等 TestFlight 1.0 (2) 处理完成后更新星格，记录自动 1000 次和愿望 200 次的 p50/p95。持续学习的新构建还没有上传。
+推送到 `main` 或 `feature/starwell-ios` 且 iOS CI 成功后，会自动签名上传 TestFlight。真机耗时仍待测。持续学习这一版正在另行上传，处理完成前 TestFlight 里还是旧构建。
