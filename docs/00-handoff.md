@@ -43,9 +43,9 @@
 | `reports/evaluation.md` | 留出评测的文字记录 |
 | `ci/check.py` | 契约和发布证据 |
 | `ci/ios.sh` | 包测试、模拟器 |
-| `ci/distribute.sh` | 只给 GitHub Actions 的手动上传用 |
-| `.github/workflows/ios.yml` | 每次 push 跑检查和模拟器 |
-| `.github/workflows/testflight.yml` | 只能在 `main` 上手动选择 verify 或 upload |
+| `ci/distribute.sh` | 在 GitHub 的 macOS 上签名、编译并上传 |
+| `.github/workflows/ios.yml` | 每次 push 只跑 Ubuntu 检查。模拟器要手动运行 |
+| `.github/workflows/testflight.yml` | push 到 `main`、`feature/starwell-ios` 或 `feature/testflight-auto` 后上传，不跑测试 |
 | `design/console.html`、`design/portrait.png` | 外观样稿，不是可玩的游戏 |
 
 纯 Swift 包只依赖 Foundation。iOS 界面可以使用系统框架。不要把 UIKit 依赖加进 `StarCore`、`StarAI`、`StarLearning` 或 `StarTrain`。
@@ -90,7 +90,7 @@
 
 `ios.yml` 会在每次 push 上运行。此前 GitHub 的 macOS 上，`testPlanRaceUsesBackupWithoutWaitingOutThePrimary` 会到约 0.38 秒，因为阻塞搜索占住协作线程池，超时计时排不上。计算和计时改到独立队列后，同一次运行降到 0.203 秒。两边被放弃的搜索各睡 300 毫秒，所以断言改为小于 250 毫秒，仍然能证明调用方没有等搜索结束。不要删这个测试。GitHub 模拟器上，样本计数和模式文字会比本机晚一拍，测试改成等到结果出现，不改游戏规则。
 
-`testflight.yml` 在本仓库 push 到 `main` 或 `feature/starwell-ios`、并且 `ios.yml` 成功之后上传。fork 的 pull request 不会上传。签名密钥在 GitHub 的 `testflight` 环境里，不在仓库里。`ci/distribute.sh` 只给 App 目标写描述文件。已经在 TestFlight 里的 1.0 (1) 和 1.0 (2) 是更早的构建，没有这次的持续学习。
+`testflight.yml` 在本仓库 push 到 `main`、`feature/starwell-ios` 或 `feature/testflight-auto` 后直接签名、编译并上传，不等待模拟器。fork 的 pull request 不会上传。签名密钥在 GitHub 的 `testflight` 环境里，不在仓库里。`ci/distribute.sh` 只给 App 目标写描述文件。已经在 TestFlight 里的 1.0 (1) 和 1.0 (2) 是更早的构建，没有这次的持续学习。
 
 ## 建议的评审顺序
 

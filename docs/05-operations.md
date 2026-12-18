@@ -6,12 +6,12 @@
 
 | 事件 | 执行路径 | 失败行为 |
 |---|---|---|
-| push、指向 main 的 PR 或手动运行 iOS CI | Ubuntu 检查引用、固定随机与规则向量、脚本语法，然后 macOS 26 动态发现 iPhone 模拟器 | 不依赖发布凭据。并发更新仅保留同一 ref 最新任务 |
+| push、指向 main 的 PR | Ubuntu 检查引用、固定随机与规则向量、脚本语法 | 不占用 macOS 机器，也不访问 Apple |
 | 只有文档和设计 | 输出 SPEC ONLY 和 Xcode 版本 | 只证明契约与工具链，不能写 App 构建成功 |
 | 根目录出现 Package.swift | swift test、Release 训练冒烟和输出检查 | 缺可执行产品或测试即修复，不为绕过检查更名 |
 | iOS 工程出现 | 共享 Starwell scheme 跑 Debug 测试，Release 无签名模拟器构建并打包 | 没有通过的测试、跳过测试或打包权重不一致即失败 |
 | TestFlight 手动 verify | 在选定提交上执行完整发布证据、模拟器与测试 | 没有真实模型或 App 时应当失败，不访问 Apple |
-| push 到 `main` 或 `feature/starwell-ios` 且 iOS CI 成功 | 用同一提交签名并上传 TestFlight | 只接受本仓库的 push。不上传 fork 的 pull request。不提交 App Store 审核 |
+| push 到 `main`、`feature/starwell-ios` 或 `feature/testflight-auto` | 签名、编译并上传 TestFlight，不跑测试 | 不上传 fork 的 pull request。不提交 App Store 审核。模拟器测试只在手动运行 iOS CI 时执行 |
 
 日常 CI 仅有 contents:read，不对外部 PR 暴露签名密钥。不要改成 pull_request_target 执行外来代码。GitHub 托管的 macOS 机器按运行时可用镜像选择 iPhone，不固定 UDID。模拟器 ZIP 和 xcresult 保留 7 天，模拟器包不能安装到真机。不要把真实用户局面、凭据或私有截图写进公开仓库的 artifacts。CI 不跑正式长训练。
 
@@ -50,7 +50,7 @@ base64 < /path/to/AuthKey.p8 | tr -d '\n' | gh secret set ASC_KEY_B64 --env test
 
 ## 发布与故障排查
 
-1. 推送到 `main` 或 `feature/starwell-ios` 后，先看 iOS CI。它成功后，TestFlight 工作流用同一个提交签名上传。手动入口仍然可以选 verify 或 upload。
+1. 推送到 `main`、`feature/starwell-ios` 或 `feature/testflight-auto` 后，TestFlight 工作流直接签名、编译并上传，不等待模拟器测试。手动入口仍然可以选 verify 或 upload。
 2. 仅签名步骤读取环境变量。脚本检查描述文件类型、有效期、团队和应用标识，在临时钥匙串导入证书，只给 App 目标签名，archive 后校验签名与模型，再通过 xcodebuild -exportArchive 的 upload 目的地上传。失败自动清理临时文件和工程里的签名改动。GitHub 托管 runner 销毁后不复用。
 3. 以 App Store Connect 处理状态为准。上传成功仅代表提交构建。核对构建号、合规问题、可用状态与测试组配置。不要将页面显示 Processing 记为已发布。出现错误先检查证书、profile、Bundle ID、版本号和 API 权限。重新提交之前核对是否已经收到构建。
 4. 出现回归时停止分发问题构建，回到已验证提交或模型并使用新构建号，重新验收。证书或私钥泄露立即撤销、轮换并清查日志。不要上传钥匙串、描述文件、签名归档或完整环境变量。CI 不会自动创建 App 记录、改 Apple 权限或发布商店。

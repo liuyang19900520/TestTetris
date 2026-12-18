@@ -20,6 +20,7 @@ jobs:
       - run: python3 ci/check.py
       - run: bash -n ci/ios.sh && bash -n ci/distribute.sh
   simulator:
+    if: github.event_name == 'workflow_dispatch'
     needs: contracts
     runs-on: macos-26
     timeout-minutes: 35

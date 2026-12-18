@@ -35,4 +35,4 @@ swift test
 bash ci/ios.sh --require-app
 ```
 
-先等这次推送的 iOS CI。通过后合并到 `main`，由 TestFlight 工作流签名上传。真机耗时仍待测。处理完成前，手机上的 TestFlight 仍是旧构建。
+推送到 `feature/testflight-auto` 后由 TestFlight 工作流直接编译上传，不再等待模拟器。真机耗时仍待测。处理完成前，手机上的 TestFlight 仍是旧构建。

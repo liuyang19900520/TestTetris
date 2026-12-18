@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Signs only the Starwell app and uploads it. Invoked after iOS CI succeeds.
+# Signs only the Starwell app and uploads it. Push uploads without running tests.
 set -euo pipefail
 [[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_OS:-} == macOS ]] || { echo "Requires the macOS GitHub runner"; exit 1; }
 case ${GITHUB_EVENT_NAME:-} in
-  workflow_run|workflow_dispatch) ;;
+  push|workflow_dispatch) ;;
   *) echo "Unexpected event ${GITHUB_EVENT_NAME:-}"; exit 1 ;;
 esac
 for k in TEAM_ID BUNDLE_ID CERT_P12_B64 CERT_PASSWORD PROFILE_B64 ASC_KEY_B64 ASC_KEY_ID ASC_ISSUER_ID; do
