@@ -108,7 +108,10 @@ final class StoreTests: XCTestCase {
         let features = [Float](repeating: 0.2, count: Spec.features)
         bridge.noteLock(features: features, reward: 0, dead: false, eligible: true)
         bridge.noteLock(features: features, reward: 1, dead: false, eligible: true)
-        try? await Task.sleep(for: .milliseconds(200))
+        let recorded = ContinuousClock.now
+        while bridge.campaign.samples < 1, recorded.duration(to: .now) < .seconds(5) {
+            try? await Task.sleep(for: .milliseconds(50))
+        }
         XCTAssertEqual(bridge.campaign.samples, 1)
         let before = bridge.campaign.study.online
         bridge.learningEnabled = false

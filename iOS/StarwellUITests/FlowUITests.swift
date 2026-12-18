@@ -9,7 +9,7 @@ final class FlowUITests: XCTestCase {
         shot("ready")
 
         tap("pad.left", app)
-        XCTAssertEqual(mode.label, "手动操作")
+        waitLabel(mode, "手动操作")
         shot("manual")
         tap("pad.right", app)
         tap("pad.soft", app)
@@ -25,17 +25,17 @@ final class FlowUITests: XCTestCase {
         shot("wish")
 
         tap("action.auto", app)
-        XCTAssertEqual(mode.label, "AI 自动")
+        waitLabel(mode, "AI 自动")
         shot("auto")
         tap("action.start", app)
-        XCTAssertEqual(mode.label, "已暂停")
+        waitLabel(mode, "已暂停")
         shot("pause")
         tap("menu.resume", app)
-        XCTAssertEqual(mode.label, "AI 自动")
+        waitLabel(mode, "AI 自动")
         tap("action.start", app)
         tap("menu.restart", app)
         tap("menu.restart", app)
-        XCTAssertEqual(mode.label, "准备")
+        waitLabel(mode, "准备")
     }
 
     func testEndedRetryAndMissingModelLabel() {
@@ -123,6 +123,11 @@ final class FlowUITests: XCTestCase {
         app.launchArguments = arguments
         app.launch()
         return app
+    }
+
+    private func waitLabel(_ element: XCUIElement, _ text: String) {
+        let matched = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", text), object: element)
+        wait(for: [matched], timeout: 5)
     }
 
     private func tap(_ identifier: String, _ app: XCUIApplication) {
