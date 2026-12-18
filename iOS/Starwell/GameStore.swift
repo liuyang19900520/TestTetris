@@ -3,6 +3,7 @@ import Foundation
 import Observation
 import StarAI
 import StarCore
+import StarLearning
 import UIKit
 
 @MainActor
@@ -42,6 +43,7 @@ final class GameStore {
     private var networkStrikes = 0
     private var networkMuted = false
     let directory: URL
+    var learning: LearningBridge
     private let isolated: Bool
     private let restores: Bool
 
@@ -57,6 +59,7 @@ final class GameStore {
             directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
                 .appendingPathComponent("Starwell", isDirectory: true)
         }
+        learning = LearningBridge(directory: directory, persists: restores, allowsHeavy: !isolated)
         game = Game.new(seed: UInt64(Date().timeIntervalSince1970 * 1000), id: UUID().uuidString)
         tape = ReplayTape(game: game)
         guard restores else {
@@ -96,6 +99,7 @@ final class GameStore {
     func press(_ command: Command) {
         guard foreground, !ended else { return }
         if autoOn { stopAuto(message: "已切回手动") }
+        learning.breakChain()
         suggestion = nil
         if game.phase == .paused { return }
         let clock = game.clock
@@ -168,6 +172,7 @@ final class GameStore {
         }
         let version = gate.bump()
         autoTask?.cancel()
+        learning.breakChain()
         let snapshot = game
         let chosenPolicy = wishPolicy
         let network = net
@@ -188,6 +193,7 @@ final class GameStore {
                 message = "没有可换的块"
                 return
             }
+            learning.breakChain()
             note(clock: game.clock, action: "wish", wishID: choice.0.shapeID, auto: false, locked: false)
             observation = choice.1
             let name = Catalog.shared.pieces[choice.0.shape].name
@@ -196,7 +202,7 @@ final class GameStore {
             Haptics.tap(.medium, enabled: hapticsOn)
             persist(immediate: true)
             if resumeAuto {
-                await play(choice.0, version: version)
+                await play(choice.0, version: version, learnable: false)
                 guard gate.version == version, autoOn, game.alive else { return }
                 autoTask = Task { await runAuto(version: version) }
             } else {
@@ -231,6 +237,7 @@ final class GameStore {
         confirmRestart = false
         game.phase = .playing
         foreground = true
+        learning.setForeground(true)
         lastTick = ContinuousClock.now
         note(clock: game.clock, action: Command.resume.rawValue, auto: false, locked: false)
         if autoOn {
@@ -255,6 +262,7 @@ final class GameStore {
 
     func enterBackground() {
         foreground = false
+        learning.setForeground(false)
         lastTick = ContinuousClock.now
         autoOn = false
         autoTask?.cancel()
@@ -284,8 +292,17 @@ final class GameStore {
         autoOn = false
         networkStrikes = 0
         networkMuted = false
-        if policy == .network, net != nil { policyName = Policy.network.label }
+        if let chosen = learning.modelForNewGame() {
+            net = chosen.0
+            modelID = chosen.1
+            if policy == .network { policyName = Policy.network.label }
+        } else if policy == .network, net != nil {
+            policyName = Policy.network.label
+        }
+        learning.breakChain()
         tape = ReplayTape(game: game)
+        foreground = true
+        learning.setForeground(true)
         removeSave()
         message = "按方向键开始 · 或试试自动玩"
         lastTick = ContinuousClock.now
@@ -296,6 +313,7 @@ final class GameStore {
         autoOn = false
         _ = gate.bump()
         autoTask?.cancel()
+        learning.breakChain()
         message = text
     }
 
@@ -319,7 +337,15 @@ final class GameStore {
             if outcome.usedBackup, !networkMuted {
                 fallbackReason = "推理超时，已改用规则助手"
             }
-            await play(choice.0, version: version)
+            let learnable = LearnGate.eligible(
+                learning: learning.learningEnabled,
+                auto: true,
+                wish: false,
+                fallback: outcome.usedBackup || choice.1.fallback != nil || networkMuted || policy != .network,
+                exam: learning.examRunning,
+                replay: false
+            )
+            await play(choice.0, version: version, learnable: learnable)
             if !game.alive {
                 finish()
                 return
@@ -327,7 +353,7 @@ final class GameStore {
         }
     }
 
-    private func play(_ placement: Placement, version: Int) async {
+    private func play(_ placement: Placement, version: Int, learnable: Bool) async {
         let commands = placement.moves.map(\.command) + [Command.hardDrop]
         let scale = (animations ? 0.48 : 0.02) / max(speed, 0.25)
         let gaps = max(commands.count - 1, 1)
@@ -343,8 +369,17 @@ final class GameStore {
             if effect.locked {
                 lockedFeedback(effect.lines)
                 persist(immediate: true)
+                if command == .hardDrop {
+                    learning.noteLock(
+                        features: placement.features,
+                        reward: placement.reward,
+                        dead: placement.dead || !game.alive,
+                        eligible: learnable
+                    )
+                }
             }
         }
+        if !learnable { learning.breakChain() }
     }
 
     func finish() {
@@ -359,6 +394,7 @@ final class GameStore {
         book.record(summary)
         saveBook(book)
         removeSave()
+        learning.noteEpisode(lines: game.lines)
         message = "本局结束"
         Tone.play(.clear, enabled: soundOn)
         guard continuous, foreground else { return }
@@ -398,6 +434,7 @@ final class GameStore {
             let before = game.pieces
             if ms > 0 { game.advance(milliseconds: ms) }
             if game.pieces > before {
+                learning.breakChain()
                 note(clock: game.clock, action: "lock", auto: false, locked: true)
                 if !game.lastClearedRows.isEmpty { lockedFeedback(game.lastClearedRows.count) }
                 persist(immediate: true)
@@ -417,10 +454,14 @@ final class GameStore {
         }
         net = file.net
         modelID = file.modelID
+        let baseline = learning.manifestMean
+        learning.attach(bundled: file.net, id: file.modelID, baseline: baseline)
         if manifestEligible() {
             policy = .network
             policyName = "价值网络"
             fallbackReason = nil
+            net = learning.campaign.active
+            modelID = learning.campaign.activeID
         } else {
             policy = .heuristic
             policyName = "规则助手"

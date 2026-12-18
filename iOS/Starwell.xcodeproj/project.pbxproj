@@ -11,6 +11,8 @@
 		0F69B6FB40824B2A905F0011 /* StarAI in Frameworks */ = {isa = PBXBuildFile; productRef = 0F69B6FB40824B2A905F000F /* StarAI */; };
 		0F69B6FB40824B2A905F0030 /* StarCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0F69B6FB40824B2A905F000E /* StarCore */; };
 		0F69B6FB40824B2A905F0031 /* StarAI in Frameworks */ = {isa = PBXBuildFile; productRef = 0F69B6FB40824B2A905F000F /* StarAI */; };
+		0F69B6FB40824B2A905F0041 /* StarLearning in Frameworks */ = {isa = PBXBuildFile; productRef = 0F69B6FB40824B2A905F0040 /* StarLearning */; };
+		0F69B6FB40824B2A905F0042 /* StarLearning in Frameworks */ = {isa = PBXBuildFile; productRef = 0F69B6FB40824B2A905F0040 /* StarLearning */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -49,6 +51,7 @@
 			files = (
 				0F69B6FB40824B2A905F0010 /* StarCore in Frameworks */,
 				0F69B6FB40824B2A905F0011 /* StarAI in Frameworks */,
+				0F69B6FB40824B2A905F0041 /* StarLearning in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -58,6 +61,7 @@
 			files = (
 				0F69B6FB40824B2A905F0030 /* StarCore in Frameworks */,
 				0F69B6FB40824B2A905F0031 /* StarAI in Frameworks */,
+				0F69B6FB40824B2A905F0042 /* StarLearning in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -114,6 +118,7 @@
 			packageProductDependencies = (
 				0F69B6FB40824B2A905F000E /* StarCore */,
 				0F69B6FB40824B2A905F000F /* StarAI */,
+				0F69B6FB40824B2A905F0040 /* StarLearning */,
 			);
 			productName = Starwell;
 			productReference = 0F69B6FB40824B2A905F000A /* Starwell.app */;
@@ -139,6 +144,7 @@
 			packageProductDependencies = (
 				0F69B6FB40824B2A905F000E /* StarCore */,
 				0F69B6FB40824B2A905F000F /* StarAI */,
+				0F69B6FB40824B2A905F0040 /* StarLearning */,
 			);
 			productName = StarwellTests;
 			productReference = 0F69B6FB40824B2A905F000B /* StarwellTests.xctest */;
@@ -530,6 +536,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 0F69B6FB40824B2A905F000D /* XCLocalSwiftPackageReference ".." */;
 			productName = StarAI;
+		};
+		0F69B6FB40824B2A905F0040 /* StarLearning */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0F69B6FB40824B2A905F000D /* XCLocalSwiftPackageReference ".." */;
+			productName = StarLearning;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

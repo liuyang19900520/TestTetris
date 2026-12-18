@@ -1,6 +1,7 @@
 import Foundation
 import StarAI
 import StarCore
+import StarLearning
 
 struct Sample: Codable, Sendable {
     var features: [Float]
@@ -221,137 +222,43 @@ struct Session: Codable {
         fflush(stdout)
     }
 
-    static func epsilon(steps: Int) -> Double {
-        if steps >= 100_000 { return 0.02 }
-        return 0.25 + (0.02 - 0.25) * Double(steps) / 100_000
-    }
+    static func epsilon(steps: Int) -> Double { StudyMath.epsilon(steps: steps) }
 
     func loss(_ samples: [Sample]) -> Float {
-        var total: Float = 0
-        for sample in samples {
-            let prediction = online.forward(sample.features)
-            let gap = abs(prediction - sample.target)
-            total += gap <= 1 ? 0.5 * gap * gap : gap - 0.5
-        }
-        return total / Float(samples.count)
+        StudyMath.meanLoss(net: online, samples: samples.map { Transition(features: $0.features, target: $0.target) })
     }
 
     mutating func learn() throws {
-        let backup = self
-        applyUpdate()
-        updates += 1
-        if !online.isFiniteNet {
-            self = backup
-            learningRate /= 2
-            nanRetries += 1
-            if nanRetries > 1 { failed = true; throw TrainError.message("出现非有限权重") }
-            applyUpdate()
-            updates += 1
-            if !online.isFiniteNet { failed = true; throw TrainError.message("学习率减半后仍非有限") }
-        } else {
-            nanRetries = 0
+        var study = StudyState(online: online, learningRate: learningRate)
+        study.targetNet = target
+        study.moments = Moments(m1: m1, v1: v1, mb1: mb1, vb1: vb1, m2: m2, v2: v2, mb2: mb2, vb2: vb2)
+        study.adamStep = adamStep
+        study.updates = updates
+        study.batch = batch.map { Transition(features: $0.features, target: $0.target) }
+        study.nanRetries = nanRetries
+        study.failed = failed
+        do {
+            try study.learn()
+        } catch {
+            failed = true
+            throw TrainError.message("出现非有限权重")
         }
-        if updates % 250 == 0 { target = online }
-        batch.removeAll(keepingCapacity: true)
-    }
-
-    mutating func applyUpdate() {
-        var dw1 = [Float](repeating: 0, count: m1.count)
-        var db1 = [Float](repeating: 0, count: mb1.count)
-        var dw2 = [Float](repeating: 0, count: m2.count)
-        var db2 = Float(0)
-        let count = Float(batch.count)
-        for sample in batch {
-            var pre = [Float](repeating: 0, count: Spec.hidden)
-            var hidden = [Float](repeating: 0, count: Spec.hidden)
-            let input = sample.features
-            for neuron in 0..<Spec.hidden {
-                var sum = online.b1[neuron]
-                let row = neuron * Spec.features
-                for column in 0..<Spec.features { sum += online.w1[row + column] * input[column] }
-                pre[neuron] = sum
-                hidden[neuron] = sum > 0 ? sum : 0
-            }
-            var prediction = online.b2[0]
-            for neuron in 0..<Spec.hidden { prediction += online.w2[neuron] * hidden[neuron] }
-            let error = prediction - sample.target
-            let dy: Float = abs(error) <= 1 ? error : (error > 0 ? 1 : -1)
-            db2 += dy
-            for neuron in 0..<Spec.hidden {
-                dw2[neuron] += dy * hidden[neuron]
-                let downstream = dy * online.w2[neuron]
-                let dz: Float = pre[neuron] > 0 ? downstream : 0
-                db1[neuron] += dz
-                let row = neuron * Spec.features
-                if dz != 0 {
-                    for column in 0..<Spec.features { dw1[row + column] += dz * input[column] }
-                }
-            }
-        }
-        let scale = 1 / count
-        for index in dw1.indices { dw1[index] *= scale }
-        for index in db1.indices { db1[index] *= scale }
-        for index in dw2.indices { dw2[index] *= scale }
-        db2 *= scale
-        var norm: Float = db2 * db2
-        for value in dw1 { norm += value * value }
-        for value in db1 { norm += value * value }
-        for value in dw2 { norm += value * value }
-        norm = norm.squareRoot()
-        if norm > 5 {
-            let clip = 5 / norm
-            for index in dw1.indices { dw1[index] *= clip }
-            for index in db1.indices { db1[index] *= clip }
-            for index in dw2.indices { dw2[index] *= clip }
-            db2 *= clip
-        }
-        adamStep += 1
-        var w1 = online.w1
-        var b1 = online.b1
-        var w2 = online.w2
-        var b2 = online.b2
-        var moment1 = m1
-        var velocity1 = v1
-        var momentB1 = mb1
-        var velocityB1 = vb1
-        var moment2 = m2
-        var velocity2 = v2
-        var momentB2 = mb2
-        var velocityB2 = vb2
-        let step = adamStep
-        let rate = learningRate
-        Self.adam(&w1, dw1, &moment1, &velocity1, step: step, rate: rate)
-        Self.adam(&b1, db1, &momentB1, &velocityB1, step: step, rate: rate)
-        Self.adam(&w2, dw2, &moment2, &velocity2, step: step, rate: rate)
-        Self.adam(&b2, [db2], &momentB2, &velocityB2, step: step, rate: rate)
-        online.w1 = w1
-        online.b1 = b1
-        online.w2 = w2
-        online.b2 = b2
-        m1 = moment1
-        v1 = velocity1
-        mb1 = momentB1
-        vb1 = velocityB1
-        m2 = moment2
-        v2 = velocity2
-        mb2 = momentB2
-        vb2 = velocityB2
-    }
-
-    static func adam(_ param: inout [Float], _ grad: [Float], _ moment: inout [Float], _ velocity: inout [Float], step: Int, rate: Float) {
-        let b1: Float = 0.9
-        let b2: Float = 0.999
-        let eps: Float = 1e-8
-        let t = Float(step)
-        let c1 = 1 - pow(b1, t)
-        let c2 = 1 - pow(b2, t)
-        for index in param.indices {
-            moment[index] = b1 * moment[index] + (1 - b1) * grad[index]
-            velocity[index] = b2 * velocity[index] + (1 - b2) * grad[index] * grad[index]
-            let correctedM = moment[index] / c1
-            let correctedV = velocity[index] / c2
-            param[index] -= rate * correctedM / (correctedV.squareRoot() + eps)
-        }
+        online = study.online
+        target = study.targetNet
+        m1 = study.moments.m1
+        v1 = study.moments.v1
+        mb1 = study.moments.mb1
+        vb1 = study.moments.vb1
+        m2 = study.moments.m2
+        v2 = study.moments.v2
+        mb2 = study.moments.mb2
+        vb2 = study.moments.vb2
+        adamStep = study.adamStep
+        updates = study.updates
+        batch = study.batch.map { Sample(features: $0.features, target: $0.target) }
+        nanRetries = study.nanRetries
+        failed = study.failed
+        learningRate = study.learningRate
     }
 }
 

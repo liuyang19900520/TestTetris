@@ -6,7 +6,7 @@
 
 ## 程序是什么
 
-星格（Starwell）是竖屏、离线、简体中文的 iPhone 落块游戏。棋盘 9×16。下落块是七种经典四格块：I 长条、O 方块、T 丁字、J 左钩、L 右钩、S 右阶、Z 左阶。手机只做推理。训练在开发机完成，权重已提交。
+星格（Starwell）是竖屏、离线、简体中文的 iPhone 落块游戏。棋盘 9×16。下落块是七种经典四格块：I 长条、O 方块、T 丁字、J 左钩、L 右钩、S 右阶、Z 左阶。自动玩默认在手机上继续真实 TD 学习。内置权重只读，损坏时回到这份权重。没有联网上传。
 
 玩家可以手动玩、让本地价值网络自动玩，或用「心想事成」把当前块换成规则允许的另一块。没有登录、联网对局或应用内购买。
 
@@ -33,8 +33,9 @@
 | `contracts/cases-v1.json` | 固定测试向量 |
 | `Sources/StarCore/` | 棋盘、旋转、计分、随机、时钟、回放、按键方向。`rules-v1.json` 是契约的副本，测试按字节比较 |
 | `Sources/StarAI/` | 29 维特征、993 参数网络、落点搜索、超时竞赛 |
-| `Sources/StarTrain/` | 命令行训练、导出、评测。入口 `swift run -c release StarTrain` |
-| `iOS/Starwell/` | SwiftUI 掌机。`GameStore.swift` 是唯一写棋盘的地方，`ConsoleView.swift` 画键 |
+| `Sources/StarLearning/` | 手机和命令行共用的 TD、Adam、考试、对战和从零培养 |
+| `Sources/StarTrain/` | 命令行训练、导出、评测。入口 `swift run -c release StarTrain`。`learn-smoke` 跑从零短训 |
+| `iOS/Starwell/` | SwiftUI 掌机。`GameStore.swift` 写棋盘，`LearningBridge.swift` 管训练，`GrowthCenterView.swift` 是成长中心、从零培养和同题对战 |
 | `iOS/Starwell.xcodeproj` | 可直接打开的工程，共享 scheme `Starwell`。工程里不写 Team ID |
 | `iOS/copy-model.sh` | 把 `Models/value-v1.json` 和 `Models/manifest.json` 拷进 App |
 | `Models/value-v1.json` | 当前合格权重 |
@@ -47,7 +48,17 @@
 | `.github/workflows/testflight.yml` | 只能在 `main` 上手动选择 verify 或 upload |
 | `design/console.html`、`design/portrait.png` | 外观样稿，不是可玩的游戏 |
 
-纯 Swift 包只依赖 Foundation。iOS 界面可以使用系统框架。不要把 UIKit 依赖加进 `StarCore`、`StarAI` 或 `StarTrain`。
+纯 Swift 包只依赖 Foundation。iOS 界面可以使用系统框架。不要把 UIKit 依赖加进 `StarCore`、`StarAI`、`StarLearning` 或 `StarTrain`。
+
+## 持续学习现在怎么做
+
+- 自动玩默认学习。一局里出战模型不变。新模型只有通过标准考试后，从下一局开始使用。
+- 样本只来自自动玩成功锁定。手动、心想事成、超时回退、回放、考试和对战不进批次。
+- 查看 AI 里进入成长中心。曲线的纵轴是固定考试平均消行，横轴是训练放置次数。内置模型的历史曲线读 `Models/manifest.json` 的 `validation`。
+- 从零培养有独立档案。前 100000 步显示「规则助手正在教学」。考试时不用示范和探索。
+- 同题对战用相同种子。可以暂停、逐块、快进和重播。不写成绩。
+- 快速考试种子 `6100000` 起 8 局，标准考试 `6200000` 起 32 局，独立验收 `6300000` 起 100 局。不要改这些区间去和旧评测重叠。
+- 2026-12-18 的 2048 步从零短跑没有超过内置模型。数字在 `reports/learning.md`。界面截图在 `reports/screenshots/`。
 
 ## 模型和规则，改之前先看
 
@@ -62,7 +73,7 @@
 
 ## 已经核实的事
 
-- 本机 `swift test` 27 项通过。其中 Core 13、AI 10、Train 4。
+- 本机 `swift test` 41 项通过。其中 Core 13、AI 10、Train 4、Learning 14。
 - 模拟器上准备、手动、许愿、自动、暂停后继续、重开曾经通过。
 - App Store 记录名是「星格 Starwell」，因为单独的「星格」已被占用。套装 ID `game.starwell.play`。手机上的显示名是「星格」。图标已去掉透明通道。
 - 构建 1.0 (1) 曾装到账户持有人的 iPhone 16。构建 1.0 (2) 在 2026-12-17 16:33 上传，当晚 App Store Connect 仍显示「正在处理」。处理完成前，手机上的 TestFlight 不会出现这个更新。
@@ -71,7 +82,8 @@
 ## 还没有核实的事
 
 - iPhone 上的自动 1000 次和愿望 200 次 p50/p95。
-- 连续 10 分钟、30 分钟内存、飞行模式冷启动、锁屏、低电量和打断音频。
+- 连续 10 分钟、30 分钟内存、飞行模式冷启动、锁屏、低电量和打断音频。代码会在后台、严重过热和低电量时暂停训练，真机没有测。
+- 本机学习是否超过内置模型。2048 步从零短跑没有证明。
 - 构建 1.0 (2) 是否已经在手机上可更新。以 App Store Connect 的构建状态为准，不要把「正在处理」写成已安装。
 
 ## CI 的实际状态

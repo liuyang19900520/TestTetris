@@ -56,6 +56,28 @@ final class FlowUITests: XCTestCase {
         XCTAssertEqual(policy.label, "价值网络")
     }
 
+    func testGrowthCenterShowsLiveTrainingFields() {
+        let app = launch(["--reset-save", "--disable-animations"])
+        tap("action.start", app)
+        app.buttons["查看 AI"].tap()
+        app.buttons["成长中心"].tap()
+        XCTAssertTrue(app.staticTexts["AI 成长中心"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["累计训练方块"].exists)
+        XCTAssertTrue(app.staticTexts["模型更新次数"].exists)
+        shot("growth")
+        app.buttons["从零培养"].tap()
+        XCTAssertTrue(app.staticTexts["规则助手正在教学"].waitForExistence(timeout: 3))
+        shot("lab")
+        app.buttons["关闭"].tap()
+        tap("action.start", app)
+        app.buttons["查看 AI"].tap()
+        app.buttons["成长中心"].tap()
+        app.buttons["同题对战"].tap()
+        app.buttons["开始同题"].tap()
+        XCTAssertTrue(app.staticTexts["同题对战"].waitForExistence(timeout: 3))
+        shot("duel")
+    }
+
     func testCorruptModelStaysLabeled() {
         let app = launch(["--reset-save", "--disable-animations", "--model-mode", "corrupt"])
         XCTAssertEqual(app.descendants(matching: .any)["hud.policy"].label, "规则助手")

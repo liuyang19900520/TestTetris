@@ -25,6 +25,9 @@ struct ConsoleView: View {
                 if store.showPause && !store.ended { pauseMenu }
                 if store.ended { resultMenu }
                 if store.showObserve { observeMenu }
+                if store.learning.showGrowth { GrowthCenterView(store: store) }
+                if store.learning.showLab { LabCenterView(store: store) }
+                if store.learning.showDuel { DuelCenterView(store: store) }
             }
             .frame(width: geo.size.width, height: geo.size.height)
             .onAppear { store.reduceMotion = reduceMotion }
@@ -448,6 +451,10 @@ struct ConsoleView: View {
             Text("模型 \(store.modelID)").font(.caption.monospaced()).lineLimit(2)
             if let reason = store.fallbackReason {
                 Text(reason).foregroundStyle(Palette.gold)
+            }
+            Button("成长中心") {
+                store.showObserve = false
+                store.learning.showGrowth = true
             }
             if let observation = store.observation {
                 Text("候选 \(observation.candidates) · 可消 \(observation.lines) 行")

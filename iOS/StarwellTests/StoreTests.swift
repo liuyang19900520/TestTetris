@@ -1,4 +1,6 @@
+import StarAI
 import StarCore
+import StarLearning
 import XCTest
 @testable import Starwell
 
@@ -96,6 +98,24 @@ final class StoreTests: XCTestCase {
         second.enterBackground()
         second.finish()
         XCTAssertEqual(second.loadBook().recent.count, 1)
+    }
+
+    @MainActor
+    func testBridgeCollectsAutoSamplesAndKeepsWeightsWhenLearningIsOff() async {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("starwell-learn-\(UUID().uuidString)", isDirectory: true)
+        let bridge = LearningBridge(directory: directory, persists: true, allowsHeavy: false)
+        bridge.attach(bundled: .zeros, id: "built-in", baseline: 1)
+        let features = [Float](repeating: 0.2, count: Spec.features)
+        bridge.noteLock(features: features, reward: 0, dead: false, eligible: true)
+        bridge.noteLock(features: features, reward: 1, dead: false, eligible: true)
+        try? await Task.sleep(for: .milliseconds(200))
+        XCTAssertEqual(bridge.campaign.samples, 1)
+        let before = bridge.campaign.study.online
+        bridge.learningEnabled = false
+        bridge.noteLock(features: features, reward: 1, dead: false, eligible: false)
+        try? await Task.sleep(for: .milliseconds(200))
+        XCTAssertEqual(bridge.campaign.study.online, before)
+        XCTAssertEqual(bridge.campaign.samples, 1)
     }
 
     func testReferencePhonesKeepHitsInside() {

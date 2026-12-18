@@ -2,6 +2,7 @@ import Darwin
 import Foundation
 import StarAI
 import StarCore
+import StarLearning
 
 @main
 struct StarTrainMain {
@@ -35,6 +36,10 @@ enum StarTrainCLI {
                 let model = try required("--model", args)
                 let output = try required("--output", args)
                 return Int32(try Evaluator.evaluate(model: URL(fileURLWithPath: model), output: URL(fileURLWithPath: output)))
+            case "learn-smoke":
+                let steps = try requiredInt("--steps", args)
+                let output = try required("--output", args)
+                try learnSmoke(steps: steps, output: URL(fileURLWithPath: output))
             default:
                 throw TrainError.message("无法识别的命令 \(command)")
             }
@@ -76,6 +81,47 @@ enum StarTrainCLI {
         let data = try JSONSerialization.data(withJSONObject: summary, options: [.prettyPrinted, .sortedKeys])
         try data.write(to: output.appendingPathComponent("summary.json"), options: Data.WritingOptions.atomic)
         print("smoke ok updates \(session.updates)")
+    }
+
+    static func learnSmoke(steps: Int, output: URL) throws {
+        let probe = Features.encode(board: Board(), preview: 0)
+        var lab = LabArchive()
+        let beforeWeights = lab.study.online
+        let before = lab.study.online.forward(probe)
+        for _ in 0..<steps { try lab.step() }
+        let after = lab.study.online.forward(probe)
+        if lab.study.updates <= 0 { throw TrainError.message("从零训练没有发生更新") }
+        if lab.study.online == beforeWeights || before == after { throw TrainError.message("从零训练没有改变预测") }
+        if !lab.study.online.isFiniteNet { throw TrainError.message("从零训练出现非有限值") }
+        let saved = try JSONEncoder().encode(lab)
+        var resumed = try JSONDecoder().decode(LabArchive.self, from: saved)
+        var twin = lab
+        for _ in 0..<32 {
+            try resumed.step()
+            try twin.step()
+        }
+        if resumed.study.online != twin.study.online || resumed.steps != twin.steps || resumed.explore != twin.explore {
+            throw TrainError.message("从零训练续跑不一致")
+        }
+        let exam = ExamPlay.run(kind: "quick", step: lab.steps, net: lab.study.online, seeds: Array(SeedBook.quick.prefix(2)), maxPieces: 40, baseline: nil)
+        try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+        let summary: [String: Any] = [
+            "steps": lab.steps,
+            "updates": lab.study.updates,
+            "samples": lab.samples,
+            "teaching": lab.teaching,
+            "predictionBefore": before,
+            "predictionAfter": after,
+            "quickMeanLines": exam.meanLines,
+            "quickMedianLines": exam.medianLines,
+            "illegal": exam.illegal,
+            "resumedMatch": true,
+            "beatBundled": false,
+            "note": "这是从随机权重出发的短跑，不能说明超过内置模型。",
+        ]
+        let data = try JSONSerialization.data(withJSONObject: summary, options: [.prettyPrinted, .sortedKeys])
+        try data.write(to: output.appendingPathComponent("summary.json"), options: Data.WritingOptions.atomic)
+        print("learn-smoke ok updates \(lab.study.updates) mean \(exam.meanLines)")
     }
 
     static func train(steps: Int, output: URL, resume: URL?) throws {
