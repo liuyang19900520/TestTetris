@@ -1,6 +1,6 @@
 # 实施约定
 
-本仓库只做 Starwell。README.md 是入口。按 docs/01 到 05 读完再动手。完整实现与验收是后续开发任务，原型不算通过。开发者若只要求评审或改文档，以当次要求为准。
+本仓库只做 Starwell。README.md 是入口。先读 docs/00-handoff.md，再读 docs/01 到 05。实现已经在开发分支上，评审或修改不要从空设计重做。原型不算通过。开发者若只要求评审或改文档，以当次要求为准。
 
 1. 从当前 HEAD 新建 feature/starwell-ios 或复用已存在的对应任务分支。先查看 git status，保留他人的修改。旧工程已归档在 Git 历史，不恢复旧目标、签名、图标或个人设置。
 2. 不等待设计确认。默认 iOS 17+、iPhone 竖屏、简体中文、SwiftUI、Swift Package、CPU、本地存档。纯 Swift 包不得依赖 UIKit、第三方网络服务、Python、GPU 或预安装训练环境。允许为生成 Xcode 工程使用固定版本工具，必须提交可直接打开的工程与共享 scheme。
