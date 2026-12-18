@@ -42,6 +42,7 @@ final class GameStore {
     private var steerDirection: PadDirection?
     private var networkStrikes = 0
     private var networkMuted = false
+    private var uiPace = false
     let directory: URL
     var learning: LearningBridge
     private let isolated: Bool
@@ -355,7 +356,8 @@ final class GameStore {
 
     private func play(_ placement: Placement, version: Int, learnable: Bool) async {
         let commands = placement.moves.map(\.command) + [Command.hardDrop]
-        let scale = (animations ? 0.48 : 0.02) / max(speed, 0.25)
+        let pace = uiPace ? 0.45 : (animations ? 0.48 : 0.02)
+        let scale = pace / max(speed, 0.25)
         let gaps = max(commands.count - 1, 1)
         for (index, command) in commands.enumerated() {
             let pause = index == commands.count - 1 ? scale * 0.25 : (index == 0 ? 0 : scale * 0.75 / Double(gaps))
@@ -652,6 +654,7 @@ final class GameStore {
     private func applyLaunch() -> Bool {
         let args = ProcessInfo.processInfo.arguments
         if args.contains("--disable-animations") { animations = false }
+        if args.contains("--ui-pace") { uiPace = true }
         if args.contains("--reset-save") {
             try? FileManager.default.removeItem(at: directory)
         }

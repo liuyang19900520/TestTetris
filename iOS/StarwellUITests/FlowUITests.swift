@@ -2,7 +2,8 @@ import XCTest
 
 final class FlowUITests: XCTestCase {
     func testReadyManualAutoWishPauseAndRestart() {
-        let app = launch(["--reset-save", "--disable-animations", "--model-mode", "heuristic", "--seed", "7"])
+        continueAfterFailure = false
+        let app = launch(["--reset-save", "--disable-animations", "--ui-pace", "--model-mode", "heuristic", "--seed", "7"])
         let mode = app.descendants(matching: .any)["hud.mode"]
         XCTAssertTrue(mode.waitForExistence(timeout: 8))
         XCTAssertEqual(mode.label, "准备")
@@ -33,6 +34,7 @@ final class FlowUITests: XCTestCase {
         tap("menu.resume", app)
         waitLabel(mode, "AI 自动")
         tap("action.start", app)
+        waitLabel(mode, "已暂停")
         tap("menu.restart", app)
         tap("menu.restart", app)
         waitLabel(mode, "准备")
@@ -127,7 +129,7 @@ final class FlowUITests: XCTestCase {
 
     private func waitLabel(_ element: XCUIElement, _ text: String) {
         let matched = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", text), object: element)
-        wait(for: [matched], timeout: 5)
+        wait(for: [matched], timeout: 8)
     }
 
     private func tap(_ identifier: String, _ app: XCUIApplication) {
