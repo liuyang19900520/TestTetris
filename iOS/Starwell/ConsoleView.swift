@@ -63,14 +63,6 @@ struct ConsoleView: View {
                     .padding(.horizontal, 22)
                     .padding(.top, 14)
                 }
-                .overlay(alignment: .bottomLeading) {
-                    Text("星格 / 01")
-                        .font(.system(size: 11, weight: .bold, design: .rounded))
-                        .italic()
-                        .foregroundStyle(Color.white.opacity(0.82))
-                        .padding(.leading, 22)
-                        .padding(.bottom, 28)
-                }
                 .overlay(alignment: .bottomTrailing) {
                     HStack(spacing: 6) {
                         ForEach(0..<5, id: \.self) { _ in
@@ -279,6 +271,10 @@ struct ConsoleView: View {
                 store.press(.hardDrop)
             }
             start(metrics.start)
+            if !store.showPause && !store.ended && !store.showObserve &&
+                !store.learning.showGrowth && !store.learning.showLab && !store.learning.showDuel {
+                growthEntry(metrics)
+            }
         }
     }
 
@@ -370,6 +366,29 @@ struct ConsoleView: View {
         .accessibilityIdentifier(id)
         .accessibilityLabel(label)
         .position(x: box.x + box.width / 2, y: box.y + box.height / 2)
+    }
+
+    private func growthEntry(_ metrics: ConsoleMetrics) -> some View {
+        let left = metrics.shell.x + 12
+        let width = min(100, metrics.start.x - left - 8)
+        return Button {
+            // Leave a fresh board untouched, but stop an active game before opening training screens.
+            if store.game.phase == .playing { store.pressStart() }
+            store.learning.showGrowth = true
+        } label: {
+            Text("AI 成长中心")
+                .font(.system(size: 13, weight: .bold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .foregroundStyle(.white)
+                .frame(width: width, height: 44)
+                .background(Capsule().fill(Palette.key1))
+                .overlay(Capsule().stroke(Color.white.opacity(0.35), lineWidth: 1))
+        }
+        .buttonStyle(PressStyle(reduceMotion: reduceMotion))
+        .accessibilityIdentifier("action.growth")
+        .accessibilityHint("查看离线学习、从零培养和同题对战")
+        .position(x: left + width / 2, y: metrics.start.y + 22)
     }
 
     private func start(_ box: Box) -> some View {

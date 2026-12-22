@@ -58,6 +58,18 @@ final class FlowUITests: XCTestCase {
         XCTAssertEqual(policy.label, "价值网络")
     }
 
+    func testGrowthCenterIsReachableBeforeStartingGame() {
+        let app = launch(["--reset-save"])
+        let entry = app.buttons["action.growth"]
+        XCTAssertTrue(entry.waitForExistence(timeout: 8))
+        XCTAssertTrue(entry.isHittable)
+        entry.tap()
+        XCTAssertTrue(app.staticTexts["AI 成长中心"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["自动玩时学习"].exists)
+        app.buttons["关闭"].tap()
+        XCTAssertTrue(entry.waitForExistence(timeout: 5))
+    }
+
     func testGrowthCenterShowsLiveTrainingFields() {
         let app = launch(["--reset-save", "--disable-animations"])
         tap("action.start", app)
@@ -90,7 +102,7 @@ final class FlowUITests: XCTestCase {
 
     func testHitsFitTheRunningSimulator() {
         let app = launch(["--reset-save", "--disable-animations", "--model-mode", "heuristic"])
-        let ids = ["action.auto", "action.wish", "pad.left", "pad.right", "pad.soft", "pad.drop", "turn.cw", "turn.ccw", "action.start"]
+        let ids = ["action.auto", "action.wish", "pad.left", "pad.right", "pad.soft", "pad.drop", "turn.cw", "turn.ccw", "action.start", "action.growth"]
         var frames: [CGRect] = []
         let window = app.windows.firstMatch.frame
         for id in ids {

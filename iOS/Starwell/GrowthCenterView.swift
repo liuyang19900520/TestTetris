@@ -16,6 +16,8 @@ struct GrowthCenterView: View {
                         Spacer()
                         Button("关闭") { store.learning.showGrowth = false }
                     }
+                    Text("自动玩、从零培养和同题对战都在这台设备上运行，无需联网或登录。自动玩时可继续学习，内置模型保持不变。")
+                        .font(.footnote)
                     Toggle("自动玩时学习", isOn: Binding(
                         get: { store.learning.learningEnabled },
                         set: { store.learning.learningEnabled = $0 }
