@@ -132,6 +132,35 @@ final class FlowUITests: XCTestCase {
         XCUIDevice.shared.appearance = .dark
     }
 
+    func testCaptureNativeStorefrontScreens() {
+        continueAfterFailure = false
+        // Only clear previous test data. Do not force any seed, model, score or game fixture.
+        let app = launch(["--reset-save"])
+        let mode = app.descendants(matching: .any)["hud.mode"]
+        XCTAssertTrue(mode.waitForExistence(timeout: 8))
+        XCTAssertEqual(mode.label, "准备")
+        XCTAssertTrue(app.buttons["action.growth"].isHittable)
+        shot("storefront-01-home")
+
+        // Real manual actions make a small board without any pre-filled score or cells.
+        tap("pad.left", app)
+        tap("turn.ccw", app)
+        tap("pad.right", app)
+        tap("pad.right", app)
+        tap("turn.ccw", app)
+        tap("pad.left", app)
+        tap("turn.cw", app)
+        tap("turn.ccw", app)
+        let isManual = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "手动操作"), object: mode)
+        wait(for: [isManual], timeout: 5)
+        shot("storefront-02-play")
+
+        tap("action.growth", app)
+        XCTAssertTrue(app.staticTexts["AI 成长中心"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["自动玩时学习"].exists)
+        shot("storefront-03-growth")
+    }
+
     private func launch(_ arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = arguments

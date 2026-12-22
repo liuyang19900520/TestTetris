@@ -6,10 +6,15 @@ xcodebuild -version
 swift --version
 xcrun simctl list devices available -j > artifacts/devices.json
 device=$(python3 - <<'PY'
-import json,re
+import json,os,re
 ds=json.load(open('artifacts/devices.json'))['devices']
 choices=[(tuple(map(int,re.findall(r'\d+',runtime))),d['name'].endswith(' Pro'),d['udid']) for runtime,devices in ds.items() if '.iOS-' in runtime for d in devices if d['name'].startswith('iPhone') and d.get('isAvailable',True)]
-if not choices: raise SystemExit('No available iPhone simulator runtime')
+if os.environ.get('STARWELL_STOREFRONT') == '1':
+    medium = {'iPhone 17 Pro', 'iPhone 16 Pro', 'iPhone 15 Pro', 'iPhone 14 Pro', 'iPhone 16', 'iPhone 15'}
+    choices = [(tuple(map(int, re.findall(r'\d+', runtime))), d['name'], d['udid'])
+               for runtime, devices in ds.items() for d in devices
+               if '.iOS-' in runtime and d['name'] in medium and d.get('isAvailable', True)]
+if not choices: raise SystemExit('No available iPhone simulator runtime for this job')
 print(max(choices)[2])
 PY
 )
